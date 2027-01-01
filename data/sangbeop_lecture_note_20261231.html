@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바닐라 공부 트래커 · 2026-12-31 상법(기업법1) 조문노트</title>
+<style>
+  :root {
+    --navy-outer: #0e1928;
+    --navy-bar: #122136;
+    --navy-sidebar: #14243a;
+    --navy-border: #243852;
+    --navy-text: #dbe5f1;
+    --navy-muted: #8ea4be;
+    --cream-paper: #fdfbf5;
+    --cream-rule: rgba(168, 152, 122, 0.24);
+    --ink: #1e242c;
+    --ink-muted: #5a6472;
+    --annot-navy: #1f4f9c;
+    --hl-lime: #c8f59b;
+    --hl-pink: #fbcfe8;
+    --pink-strong: #ec4899;
+    --pink-box-bg: #fcebf3;
+    --pink-box-border: #f3bdd4;
+    --red-box: #d92d3b;
+    --ref-blue-bg: #e7f0fc;
+    --ref-blue-line: #4b82c8;
+    --yellow-active: #f4d35e;
+    --yellow-text: #1b2230;
+    --badge-dark: #1d2a3a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--navy-outer);
+    color: var(--ink);
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "NanumGothic", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== App Shell ===== */
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--navy-outer);
+  }
+
+  /* ===== Top Slim Bar ===== */
+  .top-bar {
+    height: 44px;
+    background: linear-gradient(180deg, #16263d 0%, #0f1b2c 100%);
+    border-bottom: 1px solid var(--navy-border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #f3f6fb;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow-active);
+    box-shadow: 0 0 8px rgba(244, 211, 94, 0.7);
+    flex-shrink: 0;
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #dce6f5;
+    white-space: nowrap;
+  }
+
+  .top-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    color: #e8eef7;
+  }
+
+  .top-pill.exam {
+    color: var(--yellow-active);
+    border-color: rgba(244, 211, 94, 0.35);
+    background: rgba(244, 211, 94, 0.1);
+  }
+
+  /* ===== Main Workspace ===== */
+  .workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    padding: 12px 14px 12px 12px;
+    gap: 12px;
+  }
+
+  /* ===== Left Dark Navy Sidebar ===== */
+  .sidebar {
+    width: 222px;
+    flex-shrink: 0;
+    background: var(--navy-sidebar);
+    border: 1px solid var(--navy-border);
+    border-radius: 10px;
+    padding: 14px 12px 16px;
+    color: var(--navy-text);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-self: flex-start;
+    position: sticky;
+    top: 56px;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+
+  .sb-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--yellow-active);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  .toc-tree {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11.8px;
+  }
+
+  .toc-group-label {
+    color: #9cb2cc;
+    font-weight: 600;
+    padding: 2px 6px;
+    font-size: 11.5px;
+  }
+  .toc-group-label.lv1 {
+    color: #dce7f5;
+    font-weight: 700;
+  }
+  .toc-group-label.lv2 {
+    padding-left: 12px;
+  }
+  .toc-group-label.lv3 {
+    padding-left: 18px;
+    color: #8aa1bd;
+    font-size: 11px;
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #c8d6e8;
+    font-family: inherit;
+    font-size: 11.6px;
+    line-height: 1.35;
+    padding: 5px 8px 5px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .toc-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .toc-link.active {
+    background: var(--yellow-active);
+    color: var(--yellow-text);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(244, 211, 94, 0.25);
+  }
+
+  .toc-badge {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: #1d2a3a;
+    color: var(--yellow-active);
+    flex-shrink: 0;
+  }
+
+  .toc-divider {
+    height: 1px;
+    background: var(--navy-border);
+    margin: 2px 0;
+  }
+
+  /* Legend */
+  .legend-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    color: #d4e0ee;
+    padding-left: 2px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.35;
+  }
+
+  .lg-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .lg-pink {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--hl-pink);
+    border: 1px solid #e79bc0;
+  }
+
+  .lg-redbox {
+    width: 12px;
+    height: 12px;
+    border: 1.6px solid #ef4444;
+    border-radius: 2px;
+    background: rgba(239, 68, 68, 0.08);
+  }
+
+  .lg-lime {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--hl-lime);
+    border: 1px solid #96d95e;
+  }
+
+  .lg-navy-txt {
+    font-size: 10px;
+    font-weight: 700;
+    color: #7eb3ff;
+    line-height: 1;
+    margin-top: 3px;
+  }
+
+  .lg-ref {
+    width: 14px;
+    height: 9px;
+    border-radius: 2px;
+    background: rgba(110, 168, 254, 0.28);
+    border-bottom: 1.8px solid #60a5fa;
+  }
+
+  .lg-dash {
+    width: 14px;
+    height: 0;
+    border-bottom: 2px dashed #93c5fd;
+    margin-top: 7px;
+  }
+
+  .lg-arrow {
+    color: #f472b6;
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  .now-here-card {
+    background: rgba(244, 211, 94, 0.09);
+    border: 1px solid rgba(244, 211, 94, 0.3);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+
+  .now-here-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--yellow-active);
+    margin-bottom: 2px;
+  }
+
+  .now-here-title {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .sb-footnote {
+    font-size: 10.2px;
+    color: var(--navy-muted);
+    line-height: 1.45;
+    padding: 0 2px;
+  }
+
+  /* ===== Open Notebook 2-Column Spread ===== */
+  .notebook-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .notebook-spread {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    background: var(--cream-paper);
+    border-radius: 10px;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  /* Realistic center spine fold shadow */
+  .notebook-spread::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 44px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      rgba(30, 24, 16, 0) 0%,
+      rgba(30, 24, 16, 0.045) 38%,
+      rgba(30, 24, 16, 0.14) 50%,
+      rgba(30, 24, 16, 0.045) 62%,
+      rgba(30, 24, 16, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  .page {
+    position: relative;
+    padding: 20px 26px 26px;
+    background-color: var(--cream-paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      var(--cream-rule) 23px,
+      var(--cream-rule) 24px
+    );
+    background-position: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .page-left {
+    padding-right: 34px;
+    border-right: 1px solid rgba(120, 106, 84, 0.22);
+  }
+
+  .page-right {
+    padding-left: 34px;
+    padding-right: 42px; /* room for curved pink SVG arrow gutter */
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 10.5px;
+    color: #8a8376;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed rgba(140, 128, 106, 0.28);
+  }
+
+  /* ===== Article Blocks ===== */
+  .article-block {
+    scroll-margin-top: 64px;
+    border-radius: 6px;
+    padding: 4px 4px;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .article-block.flash {
+    background-color: rgba(244, 211, 94, 0.24);
+    box-shadow: 0 0 0 2px rgba(244, 211, 94, 0.55);
+  }
+
+  .article-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #141b24;
+    letter-spacing: -0.02em;
+    margin-right: 4px;
+  }
+
+  .article-text {
+    font-size: 12.1px;
+    line-height: 2.02;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .clause-list {
+    list-style: none;
+    margin: 2px 0 4px 12px;
+    padding: 0;
+  }
+
+  .clause-list li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 11.95px;
+    line-height: 1.98;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .clause-list li::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 600;
+    color: #364150;
+  }
+
+  /* ===== 7 Annotation Styles (표시 약속) ===== */
+  /* 1. 앞글자 핑크 형광펜 */
+  .hl-pink {
+    background: linear-gradient(transparent 14%, var(--hl-pink) 14%, var(--hl-pink) 92%, transparent 92%);
+    padding: 0 1px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  /* 2. 해당 글자만 빨간 네모 */
+  .rb {
+    display: inline-block;
+    border: 1.7px solid var(--red-box);
+    background: rgba(251, 207, 232, 0.55);
+    color: #9e1222;
+    font-weight: 800;
+    line-height: 1.12;
+    padding: 0 1.5px;
+    margin: 0 1px 0 0;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+
+  .rb-plain {
+    display: inline-block;
+    border: 1.7px solid var(--red-box);
+    background: #fff5f5;
+    color: #b41827;
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 0 2px;
+    margin: 0 1px;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+
+  /* 3. 출제포인트 연두 형광펜 */
+  .hl-lime {
+    background: linear-gradient(transparent 18%, var(--hl-lime) 18%, var(--hl-lime) 92%, transparent 92%);
+    padding: 0 1.5px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  /* 4. 남색 작은 글씨 (인라인 위 주석) */
+  .an-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 1.25;
+    vertical-align: baseline;
+  }
+
+  .an-top {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 100%;
+    font-size: 8.6px;
+    font-weight: 700;
+    color: var(--annot-navy);
+    white-space: nowrap;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    margin-bottom: 1px;
+  }
+
+  /* 5. 참조 조문 내용 (연한 파란 박스 + 밑줄) */
+  .ref-box {
+    display: inline;
+    background: var(--ref-blue-bg);
+    border-bottom: 1.6px solid var(--ref-blue-line);
+    color: #1c4c8c;
+    font-weight: 600;
+    padding: 0 2.5px;
+    border-radius: 2px;
+  }
+
+  /* 6. 점선 밑줄 (함정 구절) */
+  .trap-dash {
+    border-bottom: 2px dashed #2e67b2;
+    padding-bottom: 0.5px;
+    font-weight: 700;
+  }
+
+  /* Comparison Inline Pill */
+  .cmp-pill {
+    display: inline-block;
+    background: #eef4fc;
+    border: 1px solid #c5daf4;
+    color: #18437f;
+    font-size: 10.1px;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+
+  .cmp-pill.warn {
+    background: #fff2f4;
+    border-color: #f4bcc4;
+    color: #9f1b2b;
+  }
+
+  /* ===== Diagrams ===== */
+  .diagram-section {
+    padding: 8px 10px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(160, 146, 122, 0.28);
+  }
+
+  .sub-heading {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: #1b2430;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 10px 8px 8px;
+  }
+
+  .entity-circle {
+    width: 72px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1.8px solid #2b3544;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1b2430;
+    flex-shrink: 0;
+  }
+
+  .entity-circle.wide {
+    width: 96px;
+  }
+
+  .arrow-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    color: #2b3544;
+    font-weight: 700;
+    min-width: 92px;
+  }
+
+  .arrow-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .diag-note {
+    font-size: 10.8px;
+    color: #364150;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .formula-bar {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(140, 128, 106, 0.35);
+    font-size: 11.4px;
+    color: #222b36;
+  }
+
+  /* ===== Spotlight Box (▶ 지금 여기) ===== */
+  .spotlight-box {
+    background: #fffdf8;
+    border: 1.6px solid #d7cbb4;
+    border-radius: 8px;
+    padding: 10px 12px 12px;
+    box-shadow: 0 3px 10px rgba(30, 24, 16, 0.06);
+  }
+
+  .spotlight-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .spotlight-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1b2430;
+  }
+
+  .spotlight-alert {
+    font-size: 11px;
+    font-weight: 800;
+    color: #d92d3b;
+  }
+
+  .spotlight-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 6px;
+  }
+
+  .spot-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 120px;
+  }
+
+  .spot-badge-red {
+    font-size: 10.2px;
+    font-weight: 800;
+    color: #b41827;
+    border: 1.5px solid var(--red-box);
+    background: #fff5f5;
+    padding: 0 5px;
+    border-radius: 3px;
+    line-height: 1.35;
+  }
+
+  .spot-line {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2b3544;
+    letter-spacing: -0.04em;
+  }
+
+  .spot-sub {
+    font-size: 9.8px;
+    color: #55606e;
+    font-weight: 600;
+  }
+
+  .spot-key-row {
+    font-size: 10.6px;
+    color: #2c3542;
+    margin: 4px 0 8px;
+    line-height: 1.55;
+  }
+
+  .dark-summary-badge {
+    background: var(--badge-dark);
+    color: #f4f7fb;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 11.4px;
+    line-height: 1.65;
+    font-weight: 600;
+  }
+
+  .dark-summary-badge .hl-pink-dark {
+    background: #f9a8d4;
+    color: #1f1722;
+    font-weight: 800;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .dark-summary-badge .hl-white-soft {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fef08a;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  /* ===== Pink Callout Boxes ===== */
+  .pink-box {
+    background: var(--pink-box-bg);
+    border: 1.4px solid var(--pink-box-border);
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 11.35px;
+    line-height: 1.72;
+    color: #2b1d25;
+  }
+
+  .pink-box-title {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #23171f;
+    margin-bottom: 4px;
+  }
+
+  .pink-box .sub-note {
+    font-size: 10px;
+    color: #6b4c5e;
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+
+  /* ===== Mini OX Tip Strip ===== */
+  .ox-mini-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .ox-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #f3efe4;
+    border: 1px solid #d9d0bd;
+    color: #3a342a;
+  }
+
+  .ox-tag.ok {
+    background: #e9f8e3;
+    border-color: #a9d996;
+    color: #205c14;
+  }
+
+  .ox-tag.no {
+    background: #fdebec;
+    border-color: #eab3b8;
+    color: #8f1d28;
+  }
+
+  /* ===== SVG Curved Pink Arrow Overlay ===== */
+  .arrow-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: visible;
+  }
+
+  /* ===== Bottom Audio Player Bar ===== */
+  .audio-bar {
+    height: 52px;
+    background: linear-gradient(180deg, #101e31 0%, #0b1523 100%);
+    border-top: 1px solid var(--navy-border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e9f0fa;
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  .play-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .play-btn:hover {
+    background: var(--yellow-active);
+    color: #111827;
+  }
+
+  .audio-title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .audio-time {
+    font-size: 11px;
+    color: #9cb2cc;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .audio-progress {
+    flex: 1;
+    min-width: 80px;
+    height: 4px;
+    accent-color: var(--yellow-active);
+    cursor: pointer;
+  }
+
+  .speed-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f3f6fb;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .speed-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .drive-open-link {
+    font-size: 11px;
+    font-weight: 600;
+    color: #93c5fd;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .drive-open-link:hover {
+    background: rgba(147, 197, 253, 0.12);
+  }
+
+  /* ===== Appendix Compact Card ===== */
+  .appendix-card {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(160, 146, 122, 0.34);
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .appendix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 10px;
+    margin-top: 4px;
+  }
+
+  .app-item {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    line-height: 1.45;
+  }
+
+  /* ===== Mobile Responsive (390x844) ===== */
+  @media (max-width: 900px) {
+    .top-bar {
+      height: auto;
+      padding: 8px 12px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .top-left {
+      font-size: 12.5px;
+      white-space: normal;
+    }
+
+    .top-right {
+      font-size: 11px;
+      gap: 6px;
+    }
+
+    .workspace {
+      flex-direction: column;
+      padding: 8px;
+      gap: 10px;
+    }
+
+    .sidebar {
+      width: 100%;
+      position: static;
+      max-height: none;
+      padding: 10px 11px;
+      gap: 10px;
+    }
+
+    .toc-tree {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .toc-group-label, .toc-divider, .sb-footnote {
+      display: none;
+    }
+
+    .toc-link {
+      width: auto;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+    }
+
+    .legend-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 8px;
+      font-size: 10.3px;
+    }
+
+    .now-here-card {
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notebook-spread {
+      grid-template-columns: 1fr;
+    }
+
+    .notebook-spread::after {
+      display: none;
+    }
+
+    .page-left, .page-right {
+      padding: 16px 14px 18px;
+      border-right: none;
+    }
+
+    .page-left {
+      border-bottom: 2px dashed rgba(120, 106, 84, 0.35);
+    }
+
+    .flow-row, .spotlight-diagram {
+      gap: 10px;
+    }
+
+    .entity-circle {
+      width: 58px;
+      height: 40px;
+      font-size: 10.5px;
+    }
+
+    .entity-circle.wide {
+      width: 78px;
+    }
+
+    .spot-arrow {
+      min-width: 96px;
+    }
+
+    .appendix-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .arrow-overlay {
+      display: none;
+    }
+
+    .audio-bar {
+      height: auto;
+      padding: 8px 10px;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .audio-title {
+      flex: 1 1 65%;
+      font-size: 11.2px;
+    }
+
+    .audio-progress {
+      order: 5;
+      flex: 1 1 100%;
+    }
+  }
+</style>
+
+<style id="v141-ln-responsive">
+  .v141-sec-pulse {
+    outline: 2.5px solid #ec4899 !important;
+    outline-offset: 4px;
+    border-radius: 8px;
+    background: rgba(251, 207, 232, 0.22) !important;
+    transition: background 0.35s ease, outline-color 0.35s ease;
+  }
+  .v141-mob-toc-btn {
+    display: none;
+    width: 100%;
+    padding: 8px 14px;
+    background: #14243a;
+    color: #f4d35e;
+    border: none;
+    border-bottom: 1px solid #243852;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  @media (max-width: 768px) {
+    .v141-mob-toc-btn { display: flex; justify-content: space-between; align-items: center; }
+    .workspace { display: flex !important; flex-direction: column !important; }
+    aside.sidebar { width: 100% !important; max-width: 100% !important; border-right: none !important; border-bottom: 1px solid #243852; }
+    aside.sidebar.v141-toc-closed > div { display: none !important; }
+    .paper-spread, .spread, .columns, .note-grid, .two-col {
+      display: grid !important; grid-template-columns: 1fr !important; gap: 14px !important;
+    }
+    .paper-page, .page { width: 100% !important; max-width: 100% !important; padding: 14px !important; border-right: none !important; }
+    .top-bar { height: auto !important; padding: 8px 12px !important; flex-wrap: wrap !important; }
+  }
+</style>
+
+<style>sup{font-size:0.74em;color:#1f4f9c;vertical-align:super;font-weight:600;}</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Top Slim Bar -->
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>바닐라 공부 트래커 · 아침 루틴 1단계 상법</span>
+    </div>
+    <div class="top-right">
+      <span class="top-pill">오늘 60분</span>
+      <span class="top-pill exam">시험 D-59</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="sidebar" aria-label="목차 및 표시 약속">
+      <div>
+        <div class="sb-section-title">목차</div>
+        <ul class="toc-tree">
+          <li class="toc-group-label lv1">Part 1 회사법</li>
+          <li class="toc-group-label lv2">02 주식회사</li>
+          <li class="toc-group-label lv3">제2절 주식과 주주</li>
+          <li><button class="toc-link" data-target="sec-341" data-label="제341조 자기주식 취득">제341조 자기주식 취득</button></li>
+          <li><button class="toc-link active" data-target="sec-341-2" data-label="특정목적 취득 (§341조의2)">특정목적 취득 (§341조의2) <span class="toc-badge">지금 여기</span></button></li>
+          <li><button class="toc-link" data-target="sec-341-3" data-label="자기주식 질취 (§341조의3)">자기주식 질취 (§341조의3)</button></li>
+          <li><button class="toc-link" data-target="sec-341-4" data-label="보유·처분 전제 (§341조의4)">보유·처분 전제 (§341조의4)</button></li>
+          <li><button class="toc-link" data-target="sec-342" data-label="자기주식 처분 (§342조)">자기주식 처분 (§342조)</button></li>
+          <li class="toc-divider"></li>
+          <li><button class="toc-link" data-target="sec-appendix" data-label="부록 앞글자">부록 앞글자</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="sb-section-title">표시 약속</div>
+        <ul class="legend-list">
+          <li class="legend-item">
+            <span class="lg-chip lg-pink"></span>
+            <span>앞글자 핑크 (형광펜)</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-redbox"></span>
+            <span>해당 글자만 빨간 네모</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-lime"></span>
+            <span>출제포인트 연두 (형광펜)</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-navy-txt">주</span>
+            <span>남색 작은 글씨 (인라인 주석)</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-ref"></span>
+            <span>참조 조문 내용 (파란 박스)</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-dash"></span>
+            <span>점선 밑줄 (함정 구절)</span>
+          </li>
+          <li class="legend-item">
+            <span class="lg-chip lg-arrow">↘</span>
+            <span>조문 → 도식 연결 (핑크 곡선)</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="now-here-card">
+        <div class="now-here-label">지금 여기</div>
+        <div class="now-here-title" id="nowHereTitle">특정목적 취득 (§341조의2)</div>
+      </div>
+
+      <div class="sb-footnote">
+        조문 칸 = 조문 전문<br>
+        번호 형식도 조문 그대로 (2026.3.6 개정 반영)
+      </div>
+    </aside>
+
+    <!-- Center Open Cream Lined-Paper 2-Column Spread -->
+    <main class="notebook-wrap">
+      <div class="notebook-spread" id="notebookSpread">
+
+        <!-- Real Curved Pink SVG Arrow Overlay (computed dynamically) -->
+        <svg class="arrow-overlay" id="arrowOverlay" aria-hidden="true">
+          <defs>
+            <marker id="pinkArrowHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M1,1.5 L8,5 L1,8.5 L3,5 Z" fill="#f06292"></path>
+            </marker>
+          </defs>
+          <path id="curve342" d="" fill="none" stroke="#f06292" stroke-width="2.1" stroke-linecap="round" marker-end="url(#pinkArrowHead)"></path>
+        </svg>
+
+        <!-- ===== LEFT PAGE ===== -->
+        <section class="page page-left" aria-label="노트 왼쪽 면">
+
+          <!-- 제341조 (자기주식의 취득) -->
+          <article class="article-block" id="sec-341">
+            <p class="article-text">
+              <span class="article-title">제341조(자기주식의 취득)</span>
+              ① 회사는 다음의 방법에 따라 <span class="an-wrap"><span class="an-top">타인 계산(위탁자) O</span><span class="hl-lime">자기의 명의와 계산으로</span></span> 자기의 주식을 취득할 수 있다. 다만, 그 취득가액의 총액은 직전 결산기의 대차대조표상의 순자산액에서 <span class="an-wrap"><span class="an-top">자본금+법정준비금+미실현이익</span><span class="ref-box">제462조제1항</span></span> 각 호의 금액을 뺀 금액(<span class="hl-lime">배당가능이익</span>)의 한도를 초과하지 못한다.
+              <span class="cmp-pill">↔ 비교: 배당가능이익 한도 초과 금지 ≠ 특정목적 취득까지 금지 X</span>
+            </p>
+            <ul class="clause-list">
+              <li data-num="1.">거래소에서 시세(時價)가 있는 주식의 경우에는 거래소에서 취득하는 방법</li>
+              <li data-num="2."><span class="ref-box">제345조제1항</span>의 주식의 상환에 관한 종류주식의 경우 외에 각 주주가 가진 주식 수에 따라 <span class="hl-lime">균등한 조건으로</span> 취득하는 것으로서 대통령령으로 정하는 방법</li>
+            </ul>
+            <p class="article-text">
+              ② <span class="an-wrap"><span class="an-top">한도 내 취득</span><span class="ref-box">제1항</span></span>에 따라 자기주식을 취득하려는 회사는 미리 <span class="hl-lime">주주총회의 결의</span>로 다음 각 호의 사항을 결정하여야 한다. 다만, 이사회의 결의로 이익배당을 할 수 있다고 정관으로 정하고 있는 경우에는 이사회의 결의로써 주주총회의 결의를 갈음할 수 있다.
+              <span class="cmp-pill">↔ 비교: 주총 결의 → 정관 허용 시 이사회 결의로 갈음 O</span>
+            </p>
+            <ul class="clause-list">
+              <li data-num="1.">취득할 수 있는 주식의 종류 및 수</li>
+              <li data-num="2.">취득가액의 총액의 한도</li>
+              <li data-num="3."><span class="hl-lime">1년</span>을 초과하지 아니하는 범위에서 자기주식을 취득할 수 있는 기간</li>
+            </ul>
+            <p class="article-text">
+              ③ 회사는 해당 영업연도의 결산기에 대차대조표상의 순자산액이 <span class="an-wrap"><span class="an-top">자본금+자본·이익준비금+미실현이익</span><span class="ref-box">제462조제1항</span></span> 각 호의 금액의 합계액에 <span class="hl-lime">미치지 못할 우려</span>가 있는 경우에는 제1항에 따른 주식의 취득을 <span class="hl-lime">하여서는 아니 된다</span>.
+            </p>
+            <p class="article-text">
+              ④ 해당 영업연도의 결산기에 대차대조표상의 순자산액이 <span class="ref-box">제462조제1항</span> 각 호의 금액의 합계액에 미치지 못함에도 불구하고 회사가 제1항에 따라 주식을 취득한 경우 이사는 회사에 대하여 연대하여 그 미치지 못한 금액을 배상할 책임이 있다. 다만, 이사가 <span class="hl-lime">제3항의 우려가 있다고 판단한 데에 주의를 게을리하지 아니하였음을 증명한 경우</span>에는 그러하지 아니하다.
+            </p>
+            <div class="ox-mini-strip">
+              <span class="ox-tag no">OX241 대여금 회수 의사 없이 제3자 매수 = 무효</span>
+              <span class="ox-tag no">OX254 상대방 선의라도 위법 취득은 당연 무효</span>
+              <span class="ox-tag ok">OX259 무상취득·위탁자 계산 O</span>
+            </div>
+          </article>
+
+          <!-- Diagram: 자기주식의 취득 -->
+          <div class="diagram-section">
+            <div class="sub-heading">* 자기주식의 취득</div>
+            <div class="flow-row">
+              <div class="entity-circle">X사</div>
+              <div class="arrow-stack">
+                <div class="arrow-line">돈 ───→</div>
+                <div class="arrow-line">←─── 자기주식</div>
+              </div>
+              <div class="entity-circle wide">시장(투자자)</div>
+            </div>
+            <div class="diag-note">
+              <strong>문제제기 :</strong> 자본충실의 원칙을 해칠 우려 → ① <span class="hl-lime">배당가능이익의 한도</span>가 그 브레이크
+            </div>
+            <div class="formula-bar">
+              <strong>* 배당가능이익에 의한 자기주식 취득</strong><br>
+              취득가액 총액 ≤ <span class="hl-lime">배당가능이익</span> : 당기(X2) · 배당가능이익의 한도 (결산기 미달 우려 시 취득 중단 가능)
+            </div>
+          </div>
+
+          <!-- Pink Callout Box: §341조의4 -->
+          <article class="article-block pink-box" id="sec-341-4">
+            <div class="pink-box-title">* 자기주식 보유·처분 전제 (§ 341조의4 · 2026.3.6 신설)</div>
+            <div>- <strong>원칙 :</strong> 취득한 날부터 <span class="hl-lime">1년 이내 소각</span> <span style="font-size:10.3px;color:#6b4c5e;">(취득 사유 불문 이사회 결의로 소각 · 채권자보호 X)</span></div>
+            <div>- <strong>예외 :</strong> <span class="ref-box">§ 341조의4②</span>에 해당 &amp; <strong>자기주식보유처분계획</strong> 작성 &amp; <strong>주주총회 승인(매년)</strong> → 승인된 계획대로 보유·처분 O</div>
+            <div class="sub-note">
+              § 341조의4② 1. 주주균등처분 · 2~5. <span class="rb-plain">우</span>·<span class="rb-plain">선</span>·<span class="rb-plain">대</span>·<span class="rb-plain">경</span><span class="rb-plain">정</span> (이사 전원 기명날인·서명 / 상장사 위반 시 5천만원 이하 과태료)<br>
+              OX261 주식매수청구권 행사 취득도 지체 없이 처분 X → <strong>1년 이내 소각 원칙</strong>!
+            </div>
+          </article>
+
+          <!-- Appendix Compact Card -->
+          <article class="article-block appendix-card" id="sec-appendix">
+            <div class="sub-heading" style="margin-bottom:2px;">* 부록1 앞글자 핵심 (하끝 p.527~529)</div>
+            <div class="appendix-grid">
+              <div class="app-item"><span class="hl-pink"><span class="rb">합</span>·<span class="rb">영</span>·<span class="rb">실</span>·<span class="rb">단</span>·<span class="rb">청</span></span><span>특정목적 취득 (§341의2)</span></div>
+              <div class="app-item"><span class="hl-pink"><span class="rb">합</span>·<span class="rb">영</span>·<span class="rb">실</span></span><span>자기주식 질취 예외 (§341의3)</span></div>
+              <div class="app-item"><span class="hl-pink">소금·사·자</span><span>5/100 비율 (질취한도 1/20)</span></div>
+              <div class="app-item"><span class="hl-pink">합·영·실·포</span><span>자회사 모회사주식 (§342의2)</span></div>
+              <div class="app-item"><span class="hl-pink"><span class="rb">우</span>·<span class="rb">선</span>·<span class="rb">대</span>·<span class="rb">경</span><span class="rb">정</span></span><span>주주 외 처분 (§342②)</span></div>
+              <div class="app-item"><span class="hl-pink">상미·모·자·반환·가처분</span><span>선악불문 무효</span></div>
+            </div>
+          </article>
+
+          <div class="page-footer">
+            <span>172 | 2027 기업법1 조문노트</span>
+            <span>아침 루틴 1단계 · 상법</span>
+          </div>
+        </section>
+
+        <!-- ===== RIGHT PAGE ===== -->
+        <section class="page page-right" aria-label="노트 오른쪽 면">
+
+          <!-- 제341조의2 (특정목적에 의한 자기주식의 취득) -->
+          <article class="article-block" id="sec-341-2">
+            <p class="article-text">
+              <span class="article-title">제341조의2(특정목적에 의한 자기주식의 취득)</span>
+              회사는 다음 각 호의 어느 하나에 해당하는 경우에는
+              <span class="an-wrap"><span class="an-top">배당가능이익 없어도 O</span><span class="hl-lime trap-dash">제341조에도 불구하고</span></span>
+              자기의 주식을 취득할 수 있다.
+            </p>
+            <ul class="clause-list">
+              <li data-num="1.">회사의 <span class="hl-pink"><span class="rb">합</span>병</span> 또는 다른 회사의 <span class="hl-pink"><span class="rb">영</span>업</span> <span class="an-wrap"><span class="an-top">일부 X</span><strong>전부</strong></span>의 양수로 인한 경우</li>
+              <li data-num="2.">회사의 권리를 <span class="hl-pink"><span class="rb">실</span>행</span>함에 있어 그 목적을 달성하기 위하여 필요한 경우</li>
+              <li data-num="3."><span class="hl-pink"><span class="rb">단</span>주</span>(端株)의 처리를 위하여 필요한 경우</li>
+              <li data-num="4.">주주가 주식매수<span class="hl-pink"><span class="rb">청</span>구권</span>을 행사한 경우</li>
+            </ul>
+            <div class="ox-mini-strip">
+              <span class="ox-tag no">OX244 영업 일부 양수 X</span>
+              <span class="ox-tag ok">OX245 대물변제(권리실행) O</span>
+              <span class="ox-tag no">OX247 중대한 손해 회피 X</span>
+            </div>
+          </article>
+
+          <!-- Spotlight Box: ▶ 지금 여기 -->
+          <div class="spotlight-box">
+            <div class="spotlight-head">
+              <span class="spotlight-title">▶ 지금 여기 * 특정목적에 의한 자기주식의 취득</span>
+              <span class="spotlight-alert">배당가능이익이 없어도 O</span>
+            </div>
+            <div class="spotlight-diagram">
+              <div class="entity-circle">X사</div>
+              <div class="spot-arrow">
+                <span class="spot-badge-red">합병 or 영업 전부양수</span>
+                <span class="spot-line">────────────→</span>
+                <span class="spot-sub">전부양수 (일부 X)</span>
+              </div>
+              <div class="entity-circle">Y사</div>
+            </div>
+            <div class="spot-key-row">
+              <strong>예외적 취득</strong>
+              <span class="rb-plain">합</span> / <span class="rb-plain">영</span> / <span class="rb-plain">실</span> / <span class="rb-plain">단</span> / <span class="rb-plain">청</span>
+              · 조문 본문은 합·영·실·단·청 전부 빨간박스, 지금 도식은 합·영만 빨간테두리
+            </div>
+            <div class="dark-summary-badge">
+              특정목적 취득은 <span class="hl-white-soft">배당가능이익</span>이 없어도 돼요.<br>
+              <span class="hl-pink-dark">합·영·실·단·청</span>, 이 앞글자로 묶어 기억해요.
+            </div>
+          </div>
+
+          <!-- 제341조의3 (자기주식 질취) -->
+          <article class="article-block" id="sec-341-3">
+            <p class="article-text">
+              <span class="article-title">제341조의3(자기주식의 질취 및 권리제한)</span>
+              <span class="an-wrap"><span class="an-top">2026.3.6 개정</span><strong>③ 회사가 보유하는 자기주식은 질권의 목적으로 하지 못한다.</strong></span><br>
+              ④ 회사는 <span class="an-wrap"><span class="an-top">소금·사·자 (5/100)</span><span class="hl-lime">발행주식총수의 20분의 1(1/20)</span></span>을 초과하여 자기의 주식을 <span class="trap-dash">질권의 목적으로 받지 못한다(질취)</span>. 다만, <span class="ref-box">제341조의2제1호 및 제2호</span>(<span class="hl-pink"><span class="rb">합</span>·<span class="rb">영</span>·<span class="rb">실</span></span>)의 경우에는 그 한도를 초과하여 질권의 목적으로 받을 수 있다.
+              <span class="cmp-pill warn">↔ 비교: 자기주식 질취 예외 합·영·실 ≠ 단·청 포함 X</span>
+            </p>
+            <div class="ox-mini-strip">
+              <span class="ox-tag no">OX263 100분의 10 이내 X → 1/20(5%)</span>
+              <span class="ox-tag ok">OX264 합병·영업전부양수 한도 초과 질취 O</span>
+            </div>
+          </article>
+
+          <!-- 제342조 (자기주식의 처분) -->
+          <article class="article-block" id="sec-342">
+            <p class="article-text">
+              <span class="article-title">제342조(자기주식의 처분)</span>
+              ① 회사가 자기주식을 처분하는 때에는 각 주주가 가진 주식 수에 따라 <span class="hl-lime">균등한 조건으로</span> 취득하게 하여야 한다.
+              <span class="cmp-pill">↔ 비교: 균등 조건 ≠ 특정 주주에게 몰아주기 X</span>
+            </p>
+            <p class="article-text">
+              ② <span class="an-wrap"><span class="an-top">정관·법령 예외</span><span class="hl-lime trap-dash">제1항에도 불구하고</span></span> <span class="an-wrap"><span class="an-top">2~5호 예외</span><span class="ref-box">제341조의4제2항제2호부터 제5호까지</span></span>의 어느 하나에 해당하는 경우 회사는 <span id="arrowSource342" class="hl-lime" style="font-weight:800;">주주 외의 자에게 자기주식을 처분할 수 있다.</span>
+              <span class="cmp-pill warn">↔ 비교: 우·선·대·경정만 주주 외의 자에게 처분 O</span>
+            </p>
+            <p class="article-text">
+              ③ 회사가 <span class="ref-box">제2항</span>에 따라 자기주식을 처분하는 경우 다음 각 호의 사항으로서 <span class="an-wrap"><span class="an-top">주총 결의 X</span>정관에 규정이 없는 것은</span> <span class="hl-lime">이사회가 결정</span>한다. 다만, 이 법에 다른 규정이 있거나 정관으로 주주총회에서 결정하기로 정한 경우에는 그러하지 아니하다.
+            </p>
+            <ul class="clause-list">
+              <li data-num="1.">처분할 주식의 종류와 수</li>
+              <li data-num="2.">처분가액과 납입기일</li>
+              <li data-num="3.">주식을 처분할 상대방 및 처분방법</li>
+            </ul>
+            <p class="article-text">
+              ④ <span class="ref-box">제417조부터 제419조까지, 제421조, 제422조, 제423조제2항 및 제3항, 제424조, 제424조의2, 제427조부터 제432조까지</span>는 그 성질에 반하지 아니하는 범위에서 자기주식의 처분에 관하여 이를 준용한다.
+            </p>
+          </article>
+
+          <!-- Pink Callout Box: * 자기주식 처분의 상대방 (arrow target) -->
+          <div class="pink-box" id="arrowTarget342">
+            <div class="pink-box-title">* 자기주식 처분의 상대방</div>
+            <div>- <strong>원칙 :</strong> 주주 (주주가 가진 주식수에 비례하여, § 342① 균등한 조건)</div>
+            <div>└ <strong>예외 :</strong> <span class="hl-pink"><span class="rb">우</span>/<span class="rb">선</span>/<span class="rb">대</span>/<span class="rb">경</span><span class="rb">정</span></span>의 경우에는 주주 외의 자(제3자)에게 처분할 수 있다. (§ 342②)</div>
+            <div style="margin-top:4px;font-size:11.2px;">
+              <span class="rb-plain">우</span>리사주 / 주식매수<span class="rb-plain">선</span>택권 / 합병 등 <span class="rb-plain">대</span>가 / <span class="rb-plain">경</span>영상 목적 + <span class="rb-plain">정</span>관(주총 특별결의)
+            </div>
+          </div>
+
+          <div class="page-footer">
+            <span>2026-12-31 아침루틴 조문노트 · 173</span>
+            <span>하끝 OX 241~278 · 국가법령정보센터 대조</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Slim Audio Player Bar -->
+  <footer class="audio-bar" aria-label="상법 팟캐스트 오디오 플레이어">
+    <button class="play-btn" id="playBtn" type="button" aria-label="재생 또는 일시정지">▶</button>
+    <div class="audio-title" id="audioTitle">상법 팟캐스트 · 자기주식 취득과 처분 (v4 풀버전)</div>
+    <span class="audio-time" id="audioTime">0:00 / 4:43</span>
+    <input class="audio-progress" id="audioProgress" type="range" min="0" max="100" value="0" aria-label="재생 위치">
+    <button class="speed-btn" id="speedBtn" type="button" aria-label="재생 배속 변경">1.0x</button>
+    <a class="drive-open-link" href="https://drive.google.com/file/d/1gS7MRUuhCsdMNfQbzVUmxrhHOPZZpzg5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Drive 열기</a>
+    <audio id="podcastAudio" preload="none"></audio>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  // ===== 1. TOC Navigation & Active Highlight =====
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const nowHereTitle = document.getElementById('nowHereTitle');
+
+  function setActiveToc(link) {
+    tocLinks.forEach(btn => {
+      btn.classList.remove('active');
+      const existing = btn.querySelector('.toc-badge');
+      if (existing) existing.remove();
+    });
+    link.classList.add('active');
+    const badge = document.createElement('span');
+    badge.className = 'toc-badge';
+    badge.textContent = '지금 여기';
+    link.appendChild(badge);
+    if (nowHereTitle && link.dataset.label) {
+      nowHereTitle.textContent = link.dataset.label;
+    }
+  }
+
+  tocLinks.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setActiveToc(btn);
+      const targetId = btn.dataset.target;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+        window.setTimeout(() => el.classList.remove('flash'), 1200);
+      }
+    });
+  });
+
+  // ===== 2. Dynamic Curved Pink SVG Arrow (§342 ② -> * 자기주식 처분의 상대방) =====
+  const spread = document.getElementById('notebookSpread');
+  const svgOverlay = document.getElementById('arrowOverlay');
+  const curvePath = document.getElementById('curve342');
+  const srcEl = document.getElementById('arrowSource342');
+  const dstEl = document.getElementById('arrowTarget342');
+
+  function drawCurvedArrow() {
+    if (!spread || !svgOverlay || !curvePath || !srcEl || !dstEl) return;
+    if (window.innerWidth <= 900) {
+      curvePath.setAttribute('d', '');
+      return;
+    }
+    const sRect = spread.getBoundingClientRect();
+    const aRect = srcEl.getBoundingClientRect();
+    const bRect = dstEl.getBoundingClientRect();
+
+    svgOverlay.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
+    svgOverlay.setAttribute('width', String(sRect.width));
+    svgOverlay.setAttribute('height', String(sRect.height));
+
+    const startX = Math.min(sRect.width - 28, aRect.right - sRect.left + 8);
+    const startY = aRect.top - sRect.top + aRect.height / 2;
+
+    const endX = bRect.right - sRect.left - 24;
+    const endY = bRect.top - sRect.top - 4;
+
+    const ctrlX1 = sRect.width - 10;
+    const ctrlY1 = startY + (endY - startY) * 0.16;
+    const ctrlX2 = sRect.width - 8;
+    const ctrlY2 = endY - 46;
+
+    const d = `M ${startX.toFixed(1)},${startY.toFixed(1)} C ${ctrlX1.toFixed(1)},${ctrlY1.toFixed(1)} ${ctrlX2.toFixed(1)},${ctrlY2.toFixed(1)} ${endX.toFixed(1)},${endY.toFixed(1)}`;
+    curvePath.setAttribute('d', d);
+  }
+
+  window.addEventListener('resize', drawCurvedArrow);
+  window.addEventListener('load', drawCurvedArrow);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawCurvedArrow);
+  }
+  setTimeout(drawCurvedArrow, 120);
+
+  // ===== 3. Bottom Audio Player (lazy src to keep offline console clean) =====
+  const STREAM_URL = 'https://drive.google.com/uc?export=download&id=1gS7MRUuhCsdMNfQbzVUmxrhHOPZZpzg5';
+  const audio = document.getElementById('podcastAudio');
+  const playBtn = document.getElementById('playBtn');
+  const audioTime = document.getElementById('audioTime');
+  const audioProgress = document.getElementById('audioProgress');
+  const speedBtn = document.getElementById('speedBtn');
+  const audioTitle = document.getElementById('audioTitle');
+
+  const speeds = [1.0, 1.25, 1.5];
+  let speedIdx = 0;
+  let srcAssigned = false;
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (!srcAssigned) {
+      audio.src = STREAM_URL;
+      audio.playbackRate = speeds[speedIdx];
+      srcAssigned = true;
+    }
+    if (audio.paused) {
+      audio.play().then(() => {
+        playBtn.textContent = '❚❚';
+      }).catch(() => {
+        playBtn.textContent = '▶';
+        audioTitle.textContent = '상법 팟캐스트 · 브라우저 직접 재생 제한 → 우측 [Drive 열기] 이용';
+      });
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration && Number.isFinite(audio.duration)) {
+      audioProgress.value = String((audio.currentTime / audio.duration) * 100);
+      audioTime.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    playBtn.textContent = '▶';
+  });
+
+  audioProgress.addEventListener('input', () => {
+    if (audio.duration && Number.isFinite(audio.duration)) {
+      audio.currentTime = (Number(audioProgress.value) / 100) * audio.duration;
+    }
+  });
+
+  speedBtn.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    const rate = speeds[speedIdx];
+    audio.playbackRate = rate;
+    speedBtn.textContent = `${rate.toFixed(rate % 1 === 0 ? 1 : 2)}x`;
+  });
+})();
+</script>
+
+<script id="v141-ln-sync">
+(function() {
+  // Mobile collapsible TOC toggle
+  const ws = document.querySelector('.workspace');
+  const sb = document.querySelector('aside.sidebar');
+  if (ws && sb && !document.getElementById('v141-mob-toc-btn')) {
+    const btn = document.createElement('button');
+    btn.id = 'v141-mob-toc-btn';
+    btn.type = 'button';
+    btn.className = 'v141-mob-toc-btn';
+    btn.innerHTML = '<span>목차 열기/접기</span><span id="v141-toc-arr">▾</span>';
+    sb.classList.add('v141-toc-closed');
+    btn.onclick = () => {
+      const closed = sb.classList.toggle('v141-toc-closed');
+      document.getElementById('v141-toc-arr').textContent = closed ? '▾' : '▴';
+    };
+    sb.parentNode.insertBefore(btn, sb);
+  }
+
+  let lastTarget = '';
+  function highlightSection(targetId) {
+    if (!targetId || targetId === lastTarget) return;
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    lastTarget = targetId;
+    document.querySelectorAll('.v141-sec-pulse').forEach(x => x.classList.remove('v141-sec-pulse'));
+    el.classList.add('v141-sec-pulse');
+    // Update TOC active state + 지금 여기 badge
+    document.querySelectorAll('.toc-link').forEach(b => {
+      const badge = b.querySelector('.toc-badge');
+      if (badge) badge.remove();
+      const active = b.dataset.target === targetId;
+      b.classList.toggle('active', active);
+      if (active) {
+        const sp = document.createElement('span');
+        sp.className = 'toc-badge';
+        sp.textContent = '지금 여기';
+        b.appendChild(document.createTextNode(' '));
+        b.appendChild(sp);
+      }
+    });
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e && e.data && e.data.type === 'v14-sync-article' && e.data.targetId) {
+      highlightSection(e.data.targetId);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

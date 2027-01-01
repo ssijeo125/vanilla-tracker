@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바닐라 학습 트래커</title>
+  <title>바닐라 트래커 v14.1 · 마라톤 + 타임블록 + 조문노트 실시간 연동</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -577,7 +577,7 @@
     color: var(--hj-text) !important;
     overflow-x: hidden;
   }
-  body.hj-active > *:not(#hj-root):not(#hj-modal):not(#hj-toast):not(#v9-modal-root):not(#v125-modal-root):not(#v131-mr-overlay):not(#v133-topbar):not(#v133-settings-overlay):not(#v135-zen-today):not(#hj-v10-morning-overlay):not(#hj-focus-fs):not(script):not(style) {
+  body.hj-active > *:not(#hj-root):not(#hj-modal):not(#hj-toast):not(#v9-modal-root):not(#v125-modal-root):not(#v131-mr-overlay):not(#v133-topbar):not(#v133-settings-overlay):not(#v14-today-view):not(#v14-dock):not(#v14-sub-modal):not(#v141-marathon-bar):not(#v141-mr-shell):not(#v141-focus-overlay):not(#hj-v10-morning-overlay):not(#hj-focus-fs):not(script):not(style) {
     display: none !important;
   }
   #hj-root {
@@ -13299,391 +13299,2606 @@ window.V6_DATA = {"exam2027":{"title":"2027 제62회 공인회계사(CPA) 제1�
 })();
 </script>
 <!-- _V133_UNIFIED_END -->
-<!-- _V135_CLEAN_START -->
-<style id="hj-v135-clean-style">
-  #v130-hub-bar, body:not(.hj-active) #v130-hub-bar { display: none !important; }
+<!-- _V14_SHELL_START -->
+<style id="v14-shell-style">
+  :root {
+    --v14-bg-base: #0b181c;
+    --v14-bg-end: #0f2127;
+    --v14-surface: #132830;
+    --v14-surface-elev: #17313b;
+    --v14-surface-subtle: rgba(255, 255, 255, 0.04);
+    --v14-border: rgba(255, 255, 255, 0.08);
+    --v14-border-strong: rgba(255, 255, 255, 0.14);
+    --v14-text: #edf6f7;
+    --v14-muted: #93aeb6;
+    --v14-dim: #67838c;
+    --v14-accent: #2dd4bf;
+    --v14-accent-solid: #14b8a6;
+    --v14-accent-text: #06211e;
+    --v14-accent-soft: rgba(45, 212, 191, 0.12);
+    --v14-accent-border: rgba(45, 212, 191, 0.34);
+    --v14-pink: #f472b6;
+    --v14-pink-soft: rgba(244, 114, 182, 0.16);
+    --v14-pink-border: rgba(244, 114, 182, 0.38);
+    --v14-amber: #fbbf24;
+    --v14-amber-soft: rgba(251, 191, 36, 0.14);
+    --v14-grape: #a78bfa;
+    --v14-grape-soft: rgba(167, 139, 250, 0.18);
+    --v14-shadow: 0 14px 38px rgba(0, 0, 0, 0.32);
+    --v14-player-bg: rgba(12, 26, 31, 0.94);
+    --v14-radius: 18px;
+  }
+
+  /* Kill ALL duplicate legacy navigation */
+  #v130-hub-bar, body:not(.hj-active) #v130-hub-bar,
   #app > aside, #mobile-nav { display: none !important; }
-  html[data-theme="dark"] {
-    --bg: #0c161d; --bg-card: #102029; --card: #102029; --card-soft: #13262f;
-    --text: #e8f4f8; --text-muted: #9ec0ce; --border: #24404f;
-  }
-  #app .card-soft, #app .task-row, #app [class*="task-row"], #app [class*="task-item"] {
-    background: #13262f !important; color: #eef7fa !important; border-color: #254352 !important;
-  }
-  #app .card-soft .font-semibold, #app .card-soft .font-bold,
-  #app .task-row .font-semibold, #app .task-row .font-bold,
-  #app .card .space-y-2 > div {
-    background-color: #13262f !important; color: #eef7fa !important; border-color: #254352 !important;
-  }
-  #app .card .space-y-2 > div * { color: inherit; }
-  #app .card .space-y-2 > div .btn, #app .card .space-y-2 > div button {
-    background: #183240 !important; color: #eef7fa !important; border-color: #2e5365 !important;
-  }
-  #v133-topbar { display: flex !important; }
-
-  #v135-zen-today {
-    position: fixed; top: 46px; left: 0; right: 0; bottom: 0; z-index: 95000;
-    background: radial-gradient(ellipse at 50% 0%, #132833 0%, #0c161d 68%);
-    color: #e8f4f8;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 28px 20px 32px; overflow-y: auto;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  }
-  #v135-zen-today[hidden] { display: none !important; }
-  body.hj-active > #v135-zen-today { display: flex !important; }
-  body.hj-active > #v135-zen-today[hidden] { display: none !important; }
   body.hj-active > #hj-root { display: none !important; }
+  body.hj-active [data-action="open-brain-dump"] { display: none !important; }
 
-  .v135-zen-wrap {
-    width: 100%; max-width: 680px;
-    display: flex; flex-direction: column; gap: 24px;
+  /* Upgrade #v133-topbar to exact v14 48px capsule style */
+  #v133-topbar {
+    display: flex !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 20px !important;
+    background: rgba(11, 24, 28, 0.84) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--v14-border) !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    z-index: 96000 !important;
+  }
+  #v133-topbar .v133-brand {
+    display: flex; align-items: center; gap: 9px; white-space: nowrap; flex-shrink: 0;
+  }
+  #v133-topbar .v133-brand::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--v14-accent); box-shadow: 0 0 10px rgba(45, 212, 191, 0.65);
+    display: inline-block; flex-shrink: 0;
+  }
+  #v133-topbar .v133-brand-txt {
+    font-size: 14px !important; font-weight: 700 !important; color: var(--v14-text) !important;
+    letter-spacing: -0.02em;
+  }
+  #v133-topbar .v133-dday {
+    font-size: 11px !important; font-weight: 700 !important; padding: 2px 8px !important;
+    border-radius: 999px !important; background: var(--v14-amber-soft) !important;
+    color: var(--v14-amber) !important; border: 1px solid rgba(251, 191, 36, 0.28) !important;
+  }
+  #v133-topbar .v133-tabs {
+    display: flex !important; align-items: center !important; gap: 4px !important;
+    background: var(--v14-surface-subtle) !important; padding: 3px !important;
+    border-radius: 999px !important; border: 1px solid var(--v14-border) !important;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  #v133-topbar .v133-tabs::-webkit-scrollbar { display: none; }
+  #v133-topbar .v133-tab {
+    border: 1px solid transparent !important; background: transparent !important;
+    color: var(--v14-muted) !important; font-size: 12.5px !important; font-weight: 600 !important;
+    padding: 5px 13px !important; border-radius: 999px !important; cursor: pointer !important;
+    white-space: nowrap !important; transition: all 0.16s ease !important;
+  }
+  #v133-topbar .v133-tab:hover { color: var(--v14-text) !important; }
+  #v133-topbar .v133-tab.active {
+    background: var(--v14-surface-elev) !important; color: var(--v14-accent) !important;
+    border-color: var(--v14-accent-border) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
   }
 
-  /* Cozy character + date header card (generous breathing room) */
-  .v135-greet-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    background: rgba(16, 32, 41, 0.88);
-    border: 1px solid #223f4e; border-radius: 18px;
-    padding: 18px 24px;
+  /* ── v14 오늘 (2-Column Bento) ── */
+  #v14-today-view {
+    position: fixed; top: 48px; left: 0; right: 0; bottom: 0; z-index: 94900;
+    background: linear-gradient(155deg, var(--v14-bg-base) 0%, var(--v14-bg-end) 100%);
+    color: var(--v14-text);
+    overflow-y: auto;
+    padding: 18px 22px 128px;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
   }
-  .v135-greet-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
-  .v135-avatar {
-    width: 64px; height: 64px; border-radius: 16px;
-    background: #142b36; border: 1px solid #2f5869;
-    object-fit: cover; flex-shrink: 0;
-  }
-  .v135-date-big { font-size: 18px; font-weight: 800; color: #f3f9fb; margin: 0 0 4px; }
-  .v135-date-big span { color: #f5d173; margin-left: 6px; font-size: 15px; }
-  .v135-greet-line { font-size: 13.5px; color: #9ec0ce; margin: 0; }
+  #v14-today-view[hidden] { display: none !important; }
+  body.hj-active > #v14-today-view { display: block !important; }
+  body.hj-active > #v14-today-view[hidden] { display: none !important; }
 
-  /* Spacious condition pill row */
-  .v135-cond-row {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  .v14-today-inner { max-width: 1140px; margin: 0 auto; width: 100%; }
+  .v14-bento {
+    display: grid;
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
   }
-  .v135-cond-btn {
-    background: #102029; color: #b7d2dd; border: 1px solid #213c4a;
-    border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 700;
-    cursor: pointer; transition: background .15s, border-color .15s;
+  .v14-card {
+    background: var(--v14-surface);
+    border: 1px solid var(--v14-border);
+    border-radius: var(--v14-radius);
+    box-shadow: var(--v14-shadow);
   }
-  .v135-cond-btn:hover { background: #162c38; color: #fff; }
-  .v135-cond-btn.active { background: #1c5c4f; color: #eafaf5; border-color: #4ca892; }
 
-  /* Airy Hero card with progress ring */
-  .v135-hero-card {
-    background: #102029; border: 1px solid #223f4e; border-radius: 22px;
-    padding: 36px 32px;
-    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.36);
-    display: flex; flex-direction: column; gap: 26px;
+  /* Left Miniroom Card */
+  .v14-miniroom { padding: 14px; display: flex; flex-direction: column; gap: 11px; }
+  .v14-room-stage {
+    position: relative; width: 100%; aspect-ratio: 4 / 3.1;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #1a120d;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
   }
-  .v135-hero-top {
-    display: flex; align-items: center; gap: 24px;
+  .v14-room-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v14-room-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 62%, transparent 38%, rgba(12, 8, 6, 0.32) 100%);
+    pointer-events: none;
   }
-  .v135-ring-wrap {
-    position: relative; width: 82px; height: 82px; flex-shrink: 0;
+  .v14-room-char {
+    position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+    height: 76%; width: auto;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+    animation: v14Float 3.6s ease-in-out infinite;
   }
-  .v135-ring-lbl {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    font-size: 16px; font-weight: 800; color: #8ef2d6;
+  @keyframes v14Float {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-3px); }
   }
-  .v135-ring-lbl small { font-size: 10px; font-weight: 600; color: #8bb0bf; }
-  .v135-hero-info { min-width: 0; flex: 1; }
-  .v135-hero-eyebrow {
-    font-size: 12px; font-weight: 700; color: #7ee3c7; margin-bottom: 8px;
+  .v14-room-top {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .v135-hero-title {
-    font-size: clamp(21px, 3.2vw, 27px); font-weight: 800; color: #f3f9fb;
-    line-height: 1.32; margin: 0 0 8px; word-break: keep-all;
+  .v14-rpill {
+    font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: rgba(255, 248, 236, 0.92); color: #3f2b1d;
+    border: 1px solid rgba(110, 74, 46, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   }
-  .v135-hero-meta { font-size: 13.5px; color: #9ec0ce; }
-  .v135-cta-row {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  .v14-rpill.btn {
+    background: rgba(15, 27, 32, 0.78); color: #e6f3f5;
+    border-color: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px); cursor: pointer;
   }
-  .v135-cta-main {
-    background: #1c7c66; color: #ffffff; border: 1px solid #3fb89a; border-radius: 999px;
-    padding: 13px 28px; font-size: 15.5px; font-weight: 800; cursor: pointer;
-    box-shadow: 0 8px 24px rgba(28, 124, 102, 0.34);
+  .v14-rpill.btn:hover { background: rgba(15, 27, 32, 0.95); }
+  .v14-mmeta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--v14-muted); padding: 0 2px;
   }
-  .v135-cta-main:hover { background: #229278; }
-  .v135-cta-sub {
-    background: #152935; color: #cbe2ea; border: 1px solid #2a4959;
-    border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+  .v14-mmeta strong { color: var(--v14-text); font-weight: 600; }
+  .v14-mgreet {
+    font-size: 12.5px; line-height: 1.45; color: var(--v14-text);
+    background: var(--v14-surface-subtle); border: 1px solid var(--v14-border);
+    border-radius: 12px; padding: 9px 11px; margin: 0;
   }
-  .v135-cta-sub:hover { background: #1d3847; color: #fff; }
+  .v14-cond-row { display: flex; gap: 5px; }
+  .v14-cond-chip {
+    flex: 1; min-width: 0; border: 1px solid var(--v14-border);
+    background: transparent; color: var(--v14-muted);
+    font-size: 11px; font-weight: 600; padding: 5px 4px;
+    border-radius: 999px; cursor: pointer; white-space: nowrap; text-align: center;
+    transition: all 0.15s ease;
+  }
+  .v14-cond-chip:hover { color: var(--v14-text); border-color: var(--v14-border-strong); }
+  .v14-cond-chip.active {
+    background: var(--v14-accent-soft); color: var(--v14-accent);
+    border-color: var(--v14-accent-border);
+  }
+  .v14-anki-quiet {
+    margin-top: auto; font-size: 11.5px; color: var(--v14-dim);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 6px 2px; border-top: 1px solid var(--v14-border);
+  }
+  .v14-anki-quiet span:first-child { color: var(--v14-muted); }
 
-  .v135-footer-row { display: flex; justify-content: center; padding-top: 2px; }
-  .v135-more-toggle {
-    background: transparent; color: #8cb0be; border: none;
-    font-size: 13px; font-weight: 700; cursor: pointer; padding: 8px 16px;
+  /* Right Main Focus Card */
+  .v14-focus {
+    padding: 24px 26px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 18px;
   }
-  .v135-more-toggle:hover { color: #eaf7fa; }
+  .v14-focus-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .v14-date-block { display: flex; align-items: center; gap: 14px; }
+  .v14-ring-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
+  .v14-ring-wrap svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+  .v14-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 4.5; }
+  .v14-ring-fg {
+    fill: none; stroke: var(--v14-accent); stroke-width: 4.5; stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s ease;
+  }
+  .v14-ring-lbl {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--v14-accent);
+  }
+  .v14-date-title { font-size: 20px; font-weight: 800; color: var(--v14-text); letter-spacing: -0.02em; }
+  .v14-date-sub { font-size: 12.5px; color: var(--v14-muted); margin-top: 2px; }
 
-  /* Legacy #app dark navy contrast (when user clicks 더 보기) */
+  .v14-timer-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--v14-surface-subtle); border: 1px solid var(--v14-border-strong);
+    font-size: 14px; font-weight: 700; color: var(--v14-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .v14-timer-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--v14-dim);
+  }
+  .v14-timer-pill.running .v14-timer-dot {
+    background: var(--v14-accent); box-shadow: 0 0 8px var(--v14-accent);
+  }
+
+  .v14-sec-micro {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; color: var(--v14-muted); margin-bottom: 8px; font-weight: 600;
+  }
+  .v14-routine-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .v14-subj-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--v14-border); background: var(--v14-surface-subtle);
+    color: var(--v14-muted); font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .v14-subj-chip:hover { color: var(--v14-text); border-color: var(--v14-border-strong); }
+  .v14-subj-chip.done {
+    background: var(--v14-accent-soft); color: var(--v14-accent);
+    border-color: var(--v14-accent-border);
+  }
+  .v14-subj-chk {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid currentColor; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
+  }
+
+  /* Hero Recommendation Card */
+  .v14-hero-rec {
+    background: linear-gradient(145deg, rgba(45, 212, 191, 0.08) 0%, rgba(19, 40, 48, 0.6) 100%);
+    border: 1px solid var(--v14-accent-border);
+    border-radius: 16px; padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .v14-hero-lbl {
+    font-size: 11.5px; font-weight: 800; color: var(--v14-accent); letter-spacing: 0.02em;
+  }
+  .v14-hero-title {
+    font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; color: var(--v14-text);
+    line-height: 1.32; margin: 0; word-break: keep-all;
+  }
+  .v14-hero-sub { font-size: 13px; color: var(--v14-muted); margin: 0; }
+  .v14-hero-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;
+  }
+  .v14-btn-primary {
+    background: var(--v14-accent-solid); color: var(--v14-accent-text);
+    border: 1px solid #5eead4; border-radius: 999px;
+    padding: 11px 22px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(20, 184, 166, 0.30);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .v14-btn-primary:hover { background: #2dd4bf; transform: translateY(-1px); }
+  .v14-btn-quiet {
+    background: transparent; color: var(--v14-muted); border: 1px solid var(--v14-border);
+    border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .v14-btn-quiet:hover { color: var(--v14-text); border-color: var(--v14-border-strong); background: var(--v14-surface-subtle); }
+
+  /* Collapsible More Toggle */
+  .v14-more-wrap { margin-top: 14px; display: flex; justify-content: center; }
+  .v14-more-btn {
+    background: transparent; color: var(--v14-muted);
+    border: 1px solid var(--v14-border); border-radius: 999px;
+    padding: 7px 18px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .v14-more-btn:hover { color: var(--v14-text); border-color: var(--v14-border-strong); }
+
+  /* Legacy #app dark navy/teal contrast (when user clicks 더 보기 ▾) */
   body:not(.hj-active) #app {
-    padding-top: 52px !important;
-    background: #0c161d !important; color: #e6f2f6 !important;
+    padding-top: 56px !important; padding-bottom: 132px !important;
+    background: linear-gradient(155deg, var(--v14-bg-base) 0%, var(--v14-bg-end) 100%) !important;
+    color: var(--v14-text) !important;
   }
-  #v135-back-zen {
-    position: fixed; bottom: 16px; right: 16px; z-index: 95400;
-    background: #1c5c4f; color: #eafaf5; border: 1px solid #4ca892;
-    border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.45); display: none;
+  html[data-theme="dark"] {
+    --bg: #0b181c; --bg-card: #132830; --card: #132830; --card-soft: #17313b;
+    --text: #edf6f7; --text-muted: #93aeb6; --border: rgba(255,255,255,0.10);
   }
-  body:not(.hj-active) #v135-back-zen { display: inline-flex; align-items: center; }
-
   #app .v6-card, #app .v6-box, #app [class*="v6-card"],
   #app .bg-white, #app .bg-slate-50, #app .bg-gray-50,
   #app [style*="background:#fff"], #app [style*="background: #fff"],
   #app [style*="background:white"], #app [style*="background: white"],
   #app [style*="background:#f8fafc"], #app [style*="background: #f8fafc"],
-  #app [style*="background:#f9fafb"], #app [style*="background: #f9fafb"] {
-    background: #102029 !important; color: #e8f4f8 !important; border-color: #24404f !important;
+  #app [style*="background:#f9fafb"], #app [style*="background: #f9fafb"],
+  #app .v6-card[style*="rgba(248,252,253"] {
+    background: #132830 !important; color: #edf6f7 !important; border-color: rgba(255,255,255,0.10) !important;
   }
   #app .v6-row, #app .v6-item, #app .v6-check-row, #app [class*="v6-row"],
-  #app .v6-daily-row {
-    background: #13262f !important; color: #eef7fa !important; border: 1px solid #254352 !important;
+  #app .v6-daily-row, #app .card-soft, #app .task-row, #app .card .space-y-2 > div {
+    background: #17313b !important; color: #edf6f7 !important; border-color: rgba(255,255,255,0.12) !important;
   }
-  #app .v6-daily-row:hover {
-    background: #18323e !important; border-color: #3f8a85 !important;
+  #app .v6-daily-row:hover { background: #1c3b47 !important; border-color: var(--v14-accent-border) !important; }
+  #app .v6-daily-row.checked { background: #12332d !important; border-color: #2dd4bf !important; color: #99f6e4 !important; }
+  #app .v6-daily-chk { background: #0e2026 !important; border: 2px solid #538691 !important; color: #fff !important; }
+  #app .v6-daily-row.checked .v6-daily-chk { background: #14b8a6 !important; border-color: #5eead4 !important; }
+  #app .v6-daily-title, #app .v6-card * { color: #edf6f7 !important; }
+  #app .v6-muted, #app .v6-card .v6-muted { color: #93aeb6 !important; }
+  #app .v6-pill { background: #193442 !important; color: #5eead4 !important; border: 1px solid #305d6e !important; }
+  #app .v6-badge-info { background: #183244 !important; color: #8fd4f8 !important; border: 1px solid #2d5c7a !important; }
+  #app .v6-xp-bar-bg { background: #1b3640 !important; }
+  #app .v6-xp-bar-fill { background: linear-gradient(90deg, #14b8a6, #2dd4bf) !important; }
+  #app .v6-card button, #app .v6-card a, #app .card .space-y-2 > div button {
+    background: #1d3a46 !important; color: #edf6f7 !important; border-color: rgba(255,255,255,0.16) !important;
   }
-  #app .v6-daily-row.checked {
-    background: #12332a !important; border-color: #39a17a !important; color: #aef5da !important;
+  #v14-back-today {
+    position: fixed; bottom: 118px; right: 18px; z-index: 95400;
+    background: var(--v14-accent-solid); color: var(--v14-accent-text);
+    border: 1px solid #5eead4; border-radius: 999px;
+    padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45); display: none;
   }
-  #app .v6-daily-row.checked .v6-daily-title {
-    color: #9de8cc !important; text-decoration: line-through; opacity: 0.78;
-  }
-  #app .v6-daily-chk {
-    background: #0d1d26 !important; border: 2px solid #4d8e98 !important; color: #ffffff !important;
-  }
-  #app .v6-daily-row.checked .v6-daily-chk {
-    background: #2f9e6f !important; border-color: #4bd199 !important; color: #ffffff !important;
-  }
-  #app .v6-daily-title { color: #eef7fa !important; }
-  #app .v6-badge-info {
-    background: #183244 !important; color: #8fd4f8 !important; border: 1px solid #2d5c7a !important;
-  }
-  #app .v6-xp-bar-bg { background: #19313d !important; }
-  #app .v6-xp-bar-fill { background: linear-gradient(90deg, #3fb89a, #54d1a0) !important; }
-  #app .v6-card[style*="rgba(248,252,253"] {
-    background: #102029 !important; border-color: #24404f !important;
-  }
-  #app .v6-card *, #app .v6-row *, #app .v6-item *, #app .v6-check-row * { color: #e6f2f6 !important; }
-  #app .v6-muted, #app .v6-card .v6-muted { color: #9ec0ce !important; }
-  #app .v6-pill { background: #193442 !important; color: #8ef2d6 !important; border: 1px solid #305d6e !important; }
-  #app .v6-card a, #app .v6-card button, #app .v6-row button {
-    background: #183240 !important; color: #eef7fa !important; border-color: #2e5365 !important;
-  }
-  #app [style*="color:#224347"], #app [style*="color: #224347"],
-  #app [style*="color:#1f2937"], #app [style*="color:#374151"], #app [style*="color:#4b5563"] {
-    color: #e6f2f6 !important;
-  }
-  body.hj-active [data-action="open-brain-dump"] { display: none !important; }
+  body:not(.hj-active) #v14-back-today { display: inline-flex; align-items: center; }
 
-  @media (max-width: 560px) {
-    #v135-zen-today { padding: 18px 14px 28px; justify-content: flex-start; }
-    .v135-zen-wrap { gap: 18px; }
-    .v135-greet-card { padding: 14px 16px; }
-    .v135-avatar { width: 52px; height: 52px; }
-    .v135-hero-card { padding: 24px 20px; gap: 20px; }
-    .v135-hero-top { gap: 16px; }
-    .v135-ring-wrap { width: 68px; height: 68px; }
+  /* ── Cream 2-column foldable Lecture Note inside 아침루틴 ── */
+  .v14-cream-frame {
+    width: 100%; height: calc(100vh - 285px); min-height: 460px;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+    background: #fdfbf5;
+  }
+  .v14-cream-paper {
+    background: #fdfbf5; color: #1e242c; border-radius: 14px;
+    border: 1px solid rgba(168, 152, 122, 0.35); padding: 18px 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
+    line-height: 1.65;
+  }
+  .v14-cream-card {
+    background: #fffdf8; border: 1px solid rgba(168, 152, 122, 0.28);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .v14-cream-card summary {
+    cursor: pointer; font-weight: 800; font-size: 13.5px; color: #1f4f9c;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  .v14-cream-card summary::after { content: '▾'; color: #7a6d56; }
+  .v14-cream-card[open] summary::after { content: '▴'; }
+  .v14-cream-card .v14-cream-body { margin-top: 8px; font-size: 12.5px; color: #1e242c; overflow-x: auto; }
+  .v14-cream-body table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11.5px; }
+  .v14-cream-body th { background: #e7f0fc; color: #1f4f9c; padding: 5px 6px; border: 1px solid #cbd5e1; text-align: left; }
+  .v14-cream-body td { padding: 5px 6px; border: 1px solid #e2e8f0; vertical-align: top; }
+
+  /* Pad morning overlay bottom so persistent dock never covers content */
+  #v131-mr-overlay .v131-body, #v125-modal-root { padding-bottom: 132px !important; }
+  #v131-mr-overlay { padding-bottom: 120px !important; }
+
+  /* ── Persistent Bottom Floating Podcast + Real-Time Subtitle Capsule ── */
+  body.hj-active > #v14-dock { display: block !important; }
+  body.hj-active > #v14-sub-modal.open { display: flex !important; }
+  #v14-dock {
+    position: fixed; left: 14px; right: 14px; bottom: 10px;
+    max-width: 1120px; margin: 0 auto; z-index: 97000;
+    background: var(--v14-player-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--v14-border-strong);
+    border-radius: 18px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    color: var(--v14-text);
+  }
+  #v14-dock.collapsed .v14-sub-bar,
+  #v14-dock.collapsed .v14-dock-extra { display: none !important; }
+
+  .v14-sub-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-bottom: 1px solid var(--v14-border);
+    background: rgba(255, 255, 255, 0.025); min-height: 36px;
+  }
+  .v14-sub-bar.hidden { display: none !important; }
+  .v14-spk-badge {
+    font-size: 10.5px; font-weight: 800; padding: 2px 8px;
+    border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .v14-spk-badge.hyojjang {
+    background: var(--v14-pink-soft); color: var(--v14-pink);
+    border: 1px solid var(--v14-pink-border);
+  }
+  .v14-spk-badge.vanilla {
+    background: var(--v14-accent-soft); color: var(--v14-accent);
+    border: 1px solid var(--v14-accent-border);
+  }
+  .v14-sub-text {
+    flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.38; color: var(--v14-text);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .v14-sub-idx {
+    font-size: 10.5px; color: var(--v14-dim); font-variant-numeric: tabular-nums;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  .v14-bgm-bar {
+    display: flex; align-items: center; gap: 10px; padding: 8px 14px; flex-wrap: nowrap;
+  }
+  .v14-play-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--v14-accent-border); background: var(--v14-accent-soft);
+    color: var(--v14-accent); font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .v14-play-btn:hover { background: rgba(45, 212, 191, 0.24); }
+  .v14-track-sel {
+    background: var(--v14-surface-elev); color: var(--v14-text);
+    border: 1px solid var(--v14-border-strong); border-radius: 8px;
+    padding: 4px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    max-width: 145px; flex-shrink: 0;
+  }
+  .v14-scrub-wrap {
+    flex: 1; min-width: 80px; display: flex; align-items: center; gap: 8px;
+  }
+  .v14-scrub-wrap input[type="range"] {
+    flex: 1; accent-color: var(--v14-accent); height: 4px; cursor: pointer;
+  }
+  .v14-time-lbl {
+    font-size: 11px; color: var(--v14-muted); font-variant-numeric: tabular-nums;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .v14-dock-btn {
+    background: var(--v14-surface-subtle); color: var(--v14-muted);
+    border: 1px solid var(--v14-border); border-radius: 999px;
+    padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0; text-decoration: none;
+  }
+  .v14-dock-btn:hover { color: var(--v14-text); border-color: var(--v14-border-strong); }
+  .v14-dock-btn.active {
+    background: var(--v14-accent-soft); color: var(--v14-accent);
+    border-color: var(--v14-accent-border);
+  }
+  #v14-drive-fallback {
+    padding: 6px 14px 10px; border-top: 1px solid var(--v14-border); display: none;
+  }
+  #v14-drive-fallback .v14-fb-msg {
+    font-size: 11px; color: var(--v14-amber); margin-bottom: 5px;
+  }
+
+  /* Full Subtitle Modal */
+  #v14-sub-modal {
+    position: fixed; inset: 0; z-index: 98000;
+    background: rgba(5, 12, 15, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #v14-sub-modal.open { display: flex; }
+  .v14-sub-modal-box {
+    width: 100%; max-width: 680px; max-height: 78vh;
+    background: var(--v14-surface); border: 1px solid var(--v14-border-strong);
+    border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); color: var(--v14-text);
+  }
+  .v14-sub-modal-head {
+    padding: 13px 18px; border-bottom: 1px solid var(--v14-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .v14-sub-modal-list { overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .v14-sub-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+    border-radius: 10px; border: 1px solid var(--v14-border);
+    background: var(--v14-surface-subtle); cursor: pointer; text-align: left;
+    color: var(--v14-text); font-size: 12.5px; line-height: 1.45;
+  }
+  .v14-sub-item:hover { background: var(--v14-surface-elev); }
+  .v14-sub-item.current { border-color: var(--v14-accent-border); background: var(--v14-accent-soft); }
+
+  /* Responsive (Mobile 390x844 — zero horizontal overflow) */
+  @media (max-width: 780px) {
+    #v133-topbar { padding: 0 10px !important; gap: 6px !important; }
+    #v133-topbar .v133-brand-txt { display: none !important; }
+    #v133-topbar .v133-tab { padding: 4px 9px !important; font-size: 11.5px !important; }
+    #v14-today-view { padding: 12px 12px 136px; }
+    .v14-bento { grid-template-columns: 1fr; gap: 14px; }
+    .v14-focus { padding: 18px 16px; }
+    .v14-room-stage { aspect-ratio: 16 / 9; }
+    #v14-dock { left: 8px; right: 8px; bottom: 8px; border-radius: 14px; }
+    .v14-bgm-bar { flex-wrap: wrap; gap: 6px; padding: 7px 10px; }
+    .v14-track-sel { max-width: 115px; font-size: 11px; }
+    .v14-dock-btn { padding: 4px 7px; font-size: 10.5px; }
+    .v14-scrub-wrap { order: 3; width: 100%; flex: 1 0 100%; }
   }
 </style>
-<script id="hj-v135-clean-script">
-(() => {
-  const COND_KEY = 'banilra_v135_cond';
-  const CONDS = ['맑음', '보통', 'PMS 저부하', '최소유지'];
-  const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
-  function kstTodayInfo() {
+<script id="v14-subtitles-data" type="application/json">[{"subject": "sangbeop", "index": 1, "start": 0.0, "end": 14.66, "speaker": "효짱이", "text": "바닐라야, 오늘은 상법 하끝 79쪽부터 92쪽까지 OX 241번부터 278번, 총 38문항을 실제 조문 순서대로 제대로 풀어볼 거야. 솔직히 자기주식은 숫자랑 예외가 너무 많아서 자꾸 헷갈려."}, {"subject": "sangbeop", "index": 2, "start": 14.66, "end": 39.87, "speaker": "바닐라", "text": "응, 자기주식은 딱 한 가지 뿌리만 잡으면 돼. 왜 상법이 회사가 자기 주식을 막 사들이는 걸 경계할까? 회사가 자기 돈으로 자기 주식을 사면 실질적으로 출자금을 주주한테 돌려주는 셈이라 자본충실을 해치고, 채권자가 믿고 빌려준 담보가 사라지잖아. 게다가 경영진이 회사 돈으로 자기 경영권만 방어하거나 주가를 조작할 위험도 크지."}, {"subject": "sangbeop", "index": 3, "start": 39.87, "end": 45.9, "speaker": "효짱이", "text": "아, 그래서 제341조 원칙적 취득이 그렇게 깐깐하구나. 요건이 정확히 뭐였지?"}, {"subject": "sangbeop", "index": 4, "start": 45.9, "end": 71.11, "speaker": "바닐라", "text": "세 가지만 머릿속에 박아 둬. 첫째, 직전 결산기 배당가능이익 한도 내일 것. 둘째, 원칙적으로 주주총회 결의를 거칠 것. 단 정관으로 이익배당을 이사회에서 정할 수 있는 회사는 이사회 결의로도 가능해. 셋째, 취득기간은 결의일부터 1년 이내야. 그리고 방법은 거래소 취득이나 모든 주주에게 균등한 조건으로 취득하는 것만 허용돼."}, {"subject": "sangbeop", "index": 5, "start": 71.11, "end": 81.66, "speaker": "효짱이", "text": "잠깐, 하끝에서 자주 파는 함정이 있잖아. 회사가 대여금 회수 의사도 없이 제3자한테 돈을 빌려줘서 자기주식을 대신 사게 하면 어떻게 돼?"}, {"subject": "sangbeop", "index": 6, "start": 81.66, "end": 103.44, "speaker": "바닐라", "text": "이거 단골 OX 함정이야! 명의만 제3자지 실질은 회사가 배당가능이익 한도랑 절차를 우회해서 자기주식을 취득한 거야. 그래서 위법 무효야. 여기서 한 번 더 꼬는 게, '그럼 상대방이 선의면 유효하냐?' 인데, 자본충실이라는 강행법규 위반이라 상대방 선의·악의를 불문하고 절대 무효야."}, {"subject": "sangbeop", "index": 7, "start": 103.44, "end": 111.25, "speaker": "효짱이", "text": "아, 선의 보호도 안 된다! 그럼 전환사채나 신주인수권부사채는 어때? 나중에 주식으로 바뀔 수 있잖아."}, {"subject": "sangbeop", "index": 8, "start": 111.25, "end": 138.65, "speaker": "바닐라", "text": "거기서 또 함정이 나와. 전환사채나 신주인수권부사채는 전환권이나 인수권을 행사하기 전까지는 그냥 '사채', 즉 채권이야. 주식이 아니니까 자기주식 취득 제한에 안 걸리고 회사가 자유롭게 살 수 있어. 같은 맥락에서 회사가 자기 계산이 아니라 고객, 즉 위탁자의 계산으로 매수하는 것도 가능하고, 공짜로 받는 무상취득도 회사 재산이 빠져나가지 않으니까 허용돼."}, {"subject": "sangbeop", "index": 9, "start": 138.65, "end": 147.97, "speaker": "효짱이", "text": "오, 이해가 쏙 된다. 그러면 주총 결의를 이미 받았는데 그 영업연도 결산기에 결손이 생길 우려가 있으면 어떻게 해야 해?"}, {"subject": "sangbeop", "index": 10, "start": 147.97, "end": 171.26, "speaker": "바닐라", "text": "절대 사면 안 돼! 결산기 결손 우려가 있다는 건 결국 배당가능이익이 없을 가능성이 크다는 뜻이거든. 주총 결의를 했더라도 취득 금지야. 그리고 취득한 뒤에도 나중에 결손이 실제로 생기면 이사들이 회사에 대해 연대해서 배상 책임을 져야 해. 다만 이사가 결손 우려를 주의해도 몰랐다는 걸 입증하면 면책돼."}, {"subject": "sangbeop", "index": 11, "start": 171.26, "end": 178.38, "speaker": "효짱이", "text": "좋아, 이제 제341조의2 특정목적 취득! 이건 왜 배당가능이익이 없어도 사게 해 주는 거야?"}, {"subject": "sangbeop", "index": 12, "start": 178.38, "end": 199.48, "speaker": "바닐라", "text": "합병이나 영업양수처럼 불가피한 경영 상황이나 법률상 권리 실현 과정에서는, 배당가능이익이 마이너스여도 어쩔 수 없이 자기주식이 회사 손에 들어올 수밖에 없거든. 이때까지 막으면 거래가 아예 멈추니까 예외로 열어준 거야. 두문자는 반드시 1대1로 외워야 해. 합·영·실·단·청!"}, {"subject": "sangbeop", "index": 13, "start": 199.48, "end": 203.04, "speaker": "효짱이", "text": "합·영·실·단·청, 하나씩 정확하게 짝지어 줘."}, {"subject": "sangbeop", "index": 14, "start": 203.04, "end": 236.05, "speaker": "바닐라", "text": "합은 회사의 합병, 영은 다른 회사의 영업 전부 양수, 실은 회사의 권리를 실행함에 있어 그 목적 달성에 필요한 때, 단은 단주 처리, 청은 주주가 주식매수청구권을 행사한 때야. 여기서 OX 함정 두 개만 기억해. 첫째, '영업 일부 양수'는 절대 안 돼. 반드시 영업 '전부' 양수여야 해. 둘째, '회사의 중대한 손해를 회피하기 위해'라는 표현은 특정목적 취득 사유가 아니야. 옛날엔 헷갈리게 많이 냈던 문구라 꼭 걸러내야 해."}, {"subject": "sangbeop", "index": 15, "start": 236.05, "end": 246.46, "speaker": "효짱이", "text": "이제 진짜 중요한 제341조의3 자기주식 질취! 용어도 꼭 '자기주식 질취'로 기억하라고 했지. 2026년 3월 6일 개정도 들어갔잖아."}, {"subject": "sangbeop", "index": 16, "start": 246.46, "end": 276.87, "speaker": "바닐라", "text": "맞아, 아주 따끈따끈한 최신 개정 포인트야! 먼저 제341조의3은 두 방향을 구분해야 해. 첫째, 남이 가진 우리 회사 주식을 담보로 잡는 것, 즉 자기주식을 질권의 목적으로 받는 게 '자기주식 질취'야. 왜 제한할까? 나중에 채무자가 돈 안 갚아서 질권을 실행하면 결국 회사가 자기주식을 떠안게 되니까 우회 취득이 돼 버리잖아. 그래서 발행주식총수의 20분의 1 한도 내에서만 예외적으로 허용해."}, {"subject": "sangbeop", "index": 17, "start": 276.87, "end": 280.71, "speaker": "효짱이", "text": "그 예외 사유도 합·영·실·단·청 다섯 개 다 돼?"}, {"subject": "sangbeop", "index": 18, "start": 280.71, "end": 316.87, "speaker": "바닐라", "text": "아니! 여기서 엄청 많이 틀려! 자기주식 질취의 예외는 합·영·실 딱 세 개뿐이야. 단주 처리랑 주식매수청구권은 빠진다고! 왜냐면 단주나 매수청구는 주식을 사들이는 상황이지 담보로 잡을 상황이 아니거든. 그리고 2026년 3월 6일 개정으로 제3항에 뭐가 들어왔냐면, 회사가 이미 보유하고 있는 자기주식은 질권의 목적으로 설정하는 것 자체가 금지됐어! 예전엔 제한 규정과 구분해서 헷갈렸는데 이제 명문으로 막혔고, 발행주식총수 20분의 1 한도 규정은 제4항으로 내려갔어."}, {"subject": "sangbeop", "index": 19, "start": 316.87, "end": 329.88, "speaker": "효짱이", "text": "와, 제3항 보유 자기주식 질권 설정 금지, 제4항 한도 20분의 1, 예외 합·영·실 세 개! 신설된 제341조의4 소각의무랑 개정 제342조 처분도 이어서 설명해 줘."}, {"subject": "sangbeop", "index": 20, "start": 329.88, "end": 354.67, "speaker": "바닐라", "text": "2026년 3월 6일 본조 신설된 제341조의4는 핵심이 '취득일부터 1년 이내 소각 의무'야. 자기주식을 사 놓고 금고에 계속 쌓아두면 경영권 방어나 지배력 왜곡에 악용되니까, 원칙적으로 1년 안에 태워 없애라는 거지. 예외적으로 계속 들고 있거나 처분하려면 자기주식보유처분계획을 작성해서 매년 주주총회 승인을 받아야 해."}, {"subject": "sangbeop", "index": 21, "start": 354.67, "end": 359.74, "speaker": "효짱이", "text": "그럼 제342조 처분에서 주주 외의 자에게 처분할 때 예외는 뭐야?"}, {"subject": "sangbeop", "index": 22, "start": 359.74, "end": 384.53, "speaker": "바닐라", "text": "앞글자 우·선·대·경정으로 잡아 둬. 우리사주조합원 등, 주식매수선택권 행사, 대차거래·신기술 등 경영상 목적, 정관이 정한 경우야. 그리고 정관에 정하지 않은 처분 세부 사항은 이사회가 결정해. 기존에 자기주식 처분이 이사회 재량으로 넓게 열려 있던 걸 주주평등 쪽으로 강하게 조인 개정이라 시험에서 무조건 나올 포인트야."}, {"subject": "sangbeop", "index": 23, "start": 384.53, "end": 391.11, "speaker": "효짱이", "text": "이제 제342조의2 자회사의 모회사주식 취득! 여기 모자관계 기준에서 숫자 함정 있지?"}, {"subject": "sangbeop", "index": 24, "start": 391.11, "end": 423.16, "speaker": "바닐라", "text": "응! 모회사가 다른 회사 발행주식총수의 100분의 50을 '초과'해서 가져야 자회사야. 딱 50퍼센트면 자회사 아니야! 왜 자회사가 모회사 주식을 못 사게 할까? 자회사 돈은 결국 모회사 돈이나 다름없어서, 자회사를 시켜 모회사 주식을 사게 하면 자기주식 취득 금지를 손쉽게 우회할 수 있잖아. 그래서 예외 취득은 합·영·실·포 네 개만 허용하고, 취득한 뒤에는 6개월 이내에 처분해야 해. 포는 포괄적 교환·이전이야."}, {"subject": "sangbeop", "index": 25, "start": 423.16, "end": 431.11, "speaker": "효짱이", "text": "바로 옆에 있는 제342조의3 상호보유주식 통지의무랑 제369조 3항 의결권 제한도 비교해서 정리해 줘."}, {"subject": "sangbeop", "index": 26, "start": 431.11, "end": 471.52, "speaker": "바닐라", "text": "이 둘은 무조건 나란히 비교해야 돼! 먼저 제342조의3 통지의무: 어떤 회사가 다른 회사 발행주식총수의 10분의 1을 '초과'해서 취득하면, 6개월 이내가 아니라 '지체 없이' 상대 회사에 통지해야 해. 단 다른 회사 주주한테 의결권 대리권만 받은 건 주식을 취득한 게 아니니까 통지의무가 없어. 그리고 제369조 제3항 상호보유주식 의결권 제한: 모회사와 자회사가 합산해서 타사 주식의 10분의 1을 초과해 가지면, 그 타사가 가진 '모회사 주식'만 의결권이 없어. 반대로 타사가 가진 '자회사 주식'은 의결권이 살아 있어!"}, {"subject": "sangbeop", "index": 27, "start": 471.52, "end": 476.86, "speaker": "효짱이", "text": "마지막으로 제343조 소각이랑 제523조의2 삼각합병 잔여 모회사주식!"}, {"subject": "sangbeop", "index": 28, "start": 476.86, "end": 505.22, "speaker": "바닐라", "text": "회사가 이미 보유한 자기주식을 소각할 때는 주주한테 새로 돈을 돌려줄 게 없으니까, 주총 특별결의 없이 이사회 결의로만 가능하고, 자본금 감소나 채권자보호절차도 필요 없어. 그리고 제523조의2 삼각합병에서 자회사가 교부 목적으로 받았다가 남은 모회사 주식은 합병 효력발생일부터 6개월 이내에 처분해야 해. 자회사 예외 취득 6개월과 같은 숫자로 묶어서 외우면 딱 끝나!"}, {"subject": "sangbeop", "index": 29, "start": 505.22, "end": 514.67, "speaker": "효짱이", "text": "와, 제341조부터 제523조의2까지 왜 그런지 원리랑 2026 개정, 함정 OX까지 한 줄로 쫙 꿰어졌다. 고마워 바닐라!"}, {"subject": "sangbeop2", "index": 1, "start": 0.0, "end": 15.21, "speaker": "효짱이", "text": "바닐라야, 이제 기업법2! 하끝 38쪽부터 47쪽까지 OX 0059번부터 0082번, 총 24문항을 공인회계사법 제22조부터 제29조까지 조문 순서대로 풀어볼게. 10분 안에 딱 깔끔하게 끝내 보자."}, {"subject": "sangbeop2", "index": 2, "start": 15.21, "end": 35.21, "speaker": "바닐라", "text": "충분해! 먼저 제22조 명의대여 등 금지부터 시작하자. 왜 법이 등록증 빌려주는 걸 그렇게 세게 막을까? 공인회계사 자격은 시험과 실무수습을 거쳐 공적 신뢰를 부여받은 전문직인데, 아무나 자격증만 빌려서 감사나 세무 대리를 하면 자본시장 전체 신뢰가 무너지잖아."}, {"subject": "sangbeop2", "index": 3, "start": 35.21, "end": 43.57, "speaker": "효짱이", "text": "맞아. 그래서 배우자한테 빌려주는 건 괜찮나? 아니면 그냥 회사 법인설립 업무 도와줄 때만 잠깐 빌려주는 건?"}, {"subject": "sangbeop2", "index": 4, "start": 43.57, "end": 69.73, "speaker": "바닐라", "text": "둘 다 절대 금지야! 배우자 포함 누구에게도, 비록 단순한 법인설립 업무라도 등록증이나 명의를 빌려주면 위반이야. 그리고 여기서 하끝 단골 함정! '강행법규 위반이긴 하지만 이미 체결한 보수 약정은 유효하다?' 땡! 공익적 강행법규 위반이라 이미 체결한 약정도 무효고, 보수 청구도 못 해. 또 명의대여를 알선해 준 사람도 형사처벌 대상이야."}, {"subject": "sangbeop2", "index": 5, "start": 69.73, "end": 74.94, "speaker": "효짱이", "text": "아, 알선자도 처벌되는구나. 제22조에 계쟁권리 양수 금지도 있잖아."}, {"subject": "sangbeop2", "index": 6, "start": 74.94, "end": 92.2, "speaker": "바닐라", "text": "응! 소송이나 분쟁이 걸려 있는 권리, 즉 계쟁권리를 공인회계사가 양수하는 건 일체 금지야. 감사인이나 전문가가 분쟁 당사자 지위를 사들이면 직무 공정성이랑 독립성이 완전히 깨지니까 그래. 예외 없이 일체 양수 금지로 기억해."}, {"subject": "sangbeop2", "index": 7, "start": 92.2, "end": 99.46, "speaker": "효짱이", "text": "이제 제23조 회계법인 설립이랑 정관 절대적 기재사항! 앞글자가 좀 길던데 자연스럽게 묶어 줘."}, {"subject": "sangbeop2", "index": 8, "start": 99.46, "end": 121.24, "speaker": "바닐라", "text": "목·명·소·사·1·수·자·결·총·대·업·해! 하나씩 풀어보면 목적, 명칭, 사무소 소재지, 사원의 성명·주소·주민등록번호, 사원 1인당 출자금액, 출자구좌수, 자본금 총액, 결산기, 사원총회, 대표이사, 업무에 관한 사항, 해산 사유야. 여기서 제일 많이 파는 OX 함정이 하나 있어."}, {"subject": "sangbeop2", "index": 9, "start": 121.24, "end": 123.84, "speaker": "효짱이", "text": "뭐야, 주식회사랑 비교하는 문제지?"}, {"subject": "sangbeop2", "index": 10, "start": 123.84, "end": 142.74, "speaker": "바닐라", "text": "정확해! 회계법인은 기본적으로 '확정자본주의'를 택하는 유한회사 규정을 준용해. 그러니까 '자본금 총액'은 정관 필수 기재사항이야. 반면에 '발행예정주식총수' 같은 건 수권자본주의를 채택하는 주식회사 얘기라서 회계법인 정관 기재사항이 절대 아니야!"}, {"subject": "sangbeop2", "index": 11, "start": 142.74, "end": 150.41, "speaker": "효짱이", "text": "오, 유한회사 준용이라 확정자본주의! 자본금 총액은 필수, 발행예정주식총수는 제외. 완전히 이해됐어."}, {"subject": "sangbeop2", "index": 12, "start": 150.41, "end": 158.77, "speaker": "효짱이", "text": "이제 제일 비중이 큰 제26조 이사 등 규정! 여기서만 7문항이나 나오잖아. 헷갈리는 포인트 싹 다 잡아 줘."}, {"subject": "sangbeop2", "index": 13, "start": 158.77, "end": 184.11, "speaker": "바닐라", "text": "첫째, 회계법인의 이사는 반드시 '사원' 중에서만 뽑아야 해. 사원이 아닌 자는 이사가 될 수 없어. 둘째, 직무정지처분을 받은 회계사! 특히 '일부 직무정지처분'을 받은 경우를 조심해야 해. 이사는 못 되지만, 소속 공인회계사로서의 자격 자체는 유지돼. 함정 선지에서 '소속 공인회계사도 될 수 없다'고 나오면 바로 X 쳐야 해."}, {"subject": "sangbeop2", "index": 14, "start": 184.11, "end": 189.59, "speaker": "효짱이", "text": "등록취소된 회계법인에 있던 이사는 언제까지 다른 회계법인 이사가 못 돼?"}, {"subject": "sangbeop2", "index": 15, "start": 189.59, "end": 212.19, "speaker": "바닐라", "text": "등록취소 당시 그 법인의 이사였던 사람은 취소된 날부터 3년간 다른 회계법인의 이사가 될 수 없어. 책임 있는 경영진이 이름만 바꿔서 바로 새 법인 세우는 걸 막는 거야. 단 여기서 또 함정! 외국공인회계사는 어떨까? 외국공인회계사는 회계법인의 '사원'은 될 수 있지만, '이사'는 될 수 없어!"}, {"subject": "sangbeop2", "index": 16, "start": 212.19, "end": 217.4, "speaker": "효짱이", "text": "사원은 OK, 이사는 NO! 그리고 최소 인원 숫자는 3, 7이었지?"}, {"subject": "sangbeop2", "index": 17, "start": 217.4, "end": 235.35, "speaker": "바닐라", "text": "응! 사원인 이사 3명 이상, 상근하는 공인회계사 7명 이상(사원 포함), 그리고 대표이사 1명 이상 필수야. 헷갈리기 쉬운 게 '이사 3명 이상'이지 '감사 3명'이 아니고, '공인회계사 7명 이상'이야. 숫자를 꼭 분리해서 기억해."}, {"subject": "sangbeop2", "index": 18, "start": 235.35, "end": 240.14, "speaker": "효짱이", "text": "좋아, 제27조 자본금이랑 제28조 손해배상준비금으로 넘어가자."}, {"subject": "sangbeop2", "index": 19, "start": 240.14, "end": 262.88, "speaker": "바닐라", "text": "제27조 회계법인 자본금은 5억원 이상이야. 그런데 영업하다가 적자가 나서 자산총액에서 부채총액을 뺀 순자산이 5억원에 미달하면 어떻게 될까? 사업연도 종료 후 6개월 이내에 보전하거나 증자해서 다시 5억원 이상을 맞춰야 해. 여기서 '3개월 이내'나 '자산총액 기준'이라고 나오면 바로 함정이야."}, {"subject": "sangbeop2", "index": 20, "start": 262.88, "end": 268.22, "speaker": "효짱이", "text": "제28조 손해배상준비금에서는 금융위 '보고'냐 '승인'이냐가 단골이지?"}, {"subject": "sangbeop2", "index": 21, "start": 268.22, "end": 300.41, "speaker": "바닐라", "text": "맞아! 회계법인은 매 사업연도 손해배상준비금을 적립해야 해. 이걸 본래 용도인 손해배상 말고 다른 용도로 쓰려면 금융위원회에 '보고'만 하면 되는 게 아니라 반드시 '승인'을 받아야 해! 그리고 자주 섞어서 내는 비교 포인트: 손해배상준비금 적립은 회계법인 제도고, 공제·보험 가입은 개업 공인회계사(개인·감사반) 제도야. 또 기본적립금과 연간적립금으로 나뉘는 건 외감법상 손해배상공동기금이야. 이 세 개 절대 섞지 마!"}, {"subject": "sangbeop2", "index": 22, "start": 300.41, "end": 306.57, "speaker": "효짱이", "text": "마지막 제29조 타법인출자 및 채무보증 제한! 여기 자기자본 계산식이 특이했잖아."}, {"subject": "sangbeop2", "index": 23, "start": 306.57, "end": 341.23, "speaker": "바닐라", "text": "진짜 핵심 함정이야! 타법인출자랑 채무보증 한도를 계산할 때 기준이 되는 '자기자본'은 자산총액에서 '손해배상준비금을 제외한 부채총액'을 빼서 구해. 왜 그럴까? 회계상으로는 손해배상준비금이 부채 계정에 잡혀 있지만, 실질은 이익에서 떼어 놓은 사내 유보금이라 자본적 성격이 강하거든. 그래서 빼는 부채에서 제외해 자기자본을 더 크게 인정해 주는 거야. 시행령상 한도는 출자·채무보증 합계 자기자본의 25퍼센트 이내, 그중 채무보증은 10퍼센트 이내야!"}, {"subject": "sangbeop2", "index": 24, "start": 341.23, "end": 349.04, "speaker": "효짱이", "text": "제22조부터 제29조까지 24문항, 왜 그런지까지 전부 머릿속에 박혔어. 시간도 5분대라 딱 완벽하네!"}, {"subject": "tax", "index": 1, "start": 0.0, "end": 17.81, "speaker": "효짱이", "text": "바닐라야, 드디어 세법 4개 소스를 전부 교차 대조한 v5야! 부가가치세 노트북 98쪽부터 115쪽, 복습용 PDF 33쪽부터 35쪽 실제 흰색 빈칸 36개, 말문제 OX 함정, 양소영 기출 10개년과 2027 개정안까지 다 넣었지?"}, {"subject": "tax", "index": 2, "start": 17.81, "end": 35.21, "speaker": "바닐라", "text": "응! 특히 대박 정정이 하나 있어. OCR 110쪽에서 세금계산서 미발급 가산세가 3퍼센트로 읽혔었는데, 실제 부가가치세법 제60조 제2항이랑 복습용 PDF 34쪽 흰색 빈칸, 기출 10개년 다 대조해 보니까 정확히 2퍼센트야!"}, {"subject": "tax", "index": 3, "start": 35.21, "end": 46.03, "speaker": "효짱이", "text": "와, 시험장에서 3퍼센트로 찍을 뻔했네! 진짜 고마워. 자, 98쪽 재화 수입 납부유예부터 흰색 빈칸이랑 말문제 OX 함정 중심으로 풀어 줘."}, {"subject": "tax", "index": 4, "start": 46.03, "end": 67.13, "speaker": "바닐라", "text": "수출하는 중소·중견 제조법인이 원재료 수입할 때 현금 묶이지 말라고 둔 제도지. 중소기업은 수출비율 30퍼센트 이상 또는 수출액 50억원 이상, 중견기업은 비율 30퍼센트 이상만! 말문제 OX 포인트 하나: 매입세액이 불공제되는 재화를 수입하면 납부유예 대상에서 아예 제외돼."}, {"subject": "tax", "index": 5, "start": 67.13, "end": 70.97, "speaker": "효짱이", "text": "정산 납부랑 취소 효과, 기한도 한 번에 정리하자."}, {"subject": "tax", "index": 6, "start": 70.97, "end": 92.75, "speaker": "바닐라", "text": "확인 요청은 법인세·부가세 확정신고기한 중 늦은 날부터 3개월 내, 발급 1개월, 세관장 승인 1개월, 유예기간은 1년이야. 복습 PDF 34쪽 흰색 빈칸: 세무서장에게 정산 납부한 세액은 '세관장'에게 납부한 것으로 봐. 취소돼도 기수입 재화엔 영향 없고, 세액 정정은 관세법 준용!"}, {"subject": "tax", "index": 7, "start": 92.75, "end": 99.19, "speaker": "효짱이", "text": "이제 102쪽 국외사업자 대리납부! 복습 PDF 33쪽에 흰색 빈칸이 엄청 많았잖아."}, {"subject": "tax", "index": 8, "start": 99.19, "end": 131.79, "speaker": "바닐라", "text": "정확해! 대리납부 공급받는 자 3유형: '면세사업자', '사업자가 아닌 자', '매입세액이 공제되지 않는 과세사업자'! 징수 시기는 공급시기 무관 '대가를 지급하는 때', 기한은 예정·확정 후 25일 이내야. 그리고 계산 포인트 두 개! 겸영사업 공통사용 과세표준은 총공급가액 곱하기 총분자 면세 비율이고, 외화로 지급할 때 외화를 사서 주면 '대고객외국환매도율', 원래 갖고 있던 외화로 주면 '기준환율이나 재정환율'을 써!"}, {"subject": "tax", "index": 9, "start": 131.79, "end": 136.86, "speaker": "효짱이", "text": "전자적 용역 간편사업자등록은 복습 PDF에 발급면제도 적혀 있었지?"}, {"subject": "tax", "index": 10, "start": 136.86, "end": 157.96, "speaker": "바닐라", "text": "응! 직접 공급은 20일, 제3자 오픈마켓은 30일 이내 등록이고, 국내 등록사업자의 과세·면세사업 공급분은 제외야. 국내에 공급하는 전자적 용역은 '세금계산서 및 영수증 발급의무를 면제'하고, 외국환은행 계좌로 납부해. 장부는 5년 보관, 거래명세서 요구엔 60일 내 제출!"}, {"subject": "tax", "index": 11, "start": 157.96, "end": 164.4, "speaker": "효짱이", "text": "106쪽 유흥주점 카드 대리납부랑 조기환급! 말문제 OX에서 진짜 많이 꼬는 곳이지."}, {"subject": "tax", "index": 12, "start": 164.4, "end": 200.29, "speaker": "바닐라", "text": "유흥주점 카드 대리납부는 분기 종료 다음 달 25일 납부, 특례사업자 1퍼센트 세액공제. 일반환급은 확정신고기한 후 30일 내, 예정 일반환급은 확정 차감이야. 자, 말문제 OX 킬러 함정 세 개! 첫째, 영세율 적용사업자라도 영세율 과세표준이 없으면 조기환급 불가! 둘째, 설비투자 조기환급은 '감가상각자산'이 대상이고 건물등 감가상각자산취득명세서를 꼭 첨부해. 셋째, '조기환급기간 종료일부터 15일 이내 환급'? 땡! '조기환급신고기한이 지난 후 15일 이내'야!"}, {"subject": "tax", "index": 13, "start": 200.29, "end": 207.28, "speaker": "효짱이", "text": "아, 기간 종료일이 아니라 신고기한 지난 후 15일! 수시부과랑 결정·경정 함정도 짚어 줘."}, {"subject": "tax", "index": 14, "start": 207.28, "end": 233.86, "speaker": "바닐라", "text": "결정·경정은 실지조사 원칙, 추계 예외. 경정할 때 확인 거쳐 제출한 매입세금계산서도 공제해 주되 합계표 가산세 0.5퍼센트 부과! 그리고 말문제 OX 함정: '수시부과 받은 세액은 확정신고 시 납부세액에서 빼지 않는다'? 완전 X! 이중과세 막으려고 반드시 차감해. 확정신고기한 전 발생하고 직전 무신고면 직전 과세기간까지 수시부과기간에 포함돼."}, {"subject": "tax", "index": 15, "start": 233.86, "end": 240.57, "speaker": "효짱이", "text": "이제 대망의 가산세! 미발급 2퍼센트 정정이랑 2026·2027 개정안 싹 다 묶어 줘."}, {"subject": "tax", "index": 16, "start": 240.57, "end": 275.5, "speaker": "바닐라", "text": "복습 PDF 34쪽과 35쪽 흰색 빈칸 그대로 정리하자! 미등록 1퍼센트, 타인명의등록 2퍼센트(둘 다 직전일까지), 지연발급·종이·부실기재·다른사업장 1퍼센트, '미발급 2퍼센트'(정정 완료!), 위장·과다기재 2퍼센트, 그리고 '가공발급·수취와 비사업자 자료상 4퍼센트'(종전 3퍼센트에서 상향)! 전송은 지연 0.3, 미전송 0.5퍼센트. 합계표 미제출 0.5, 예정 지연 0.3, 현금매출·임대명세서 1퍼센트(2026년 4월 1일부터 유튜버 확대)!"}, {"subject": "tax", "index": 17, "start": 275.5, "end": 282.21, "speaker": "효짱이", "text": "국세기본법 가산세랑 말문제 OX 중복배제, 2027 개정안도 빠뜨리지 말고 마무리해 줘."}, {"subject": "tax", "index": 18, "start": 282.21, "end": 329.2, "speaker": "바닐라", "text": "대리납부 불이행으로 원천징수 등 납부지연가산세가 부과되면 일반 납부지연가산세는 중복 부과 안 해! 2026년 7월 1일 시행 납부지연가산세는 고지 전 일 0.022, 지정기한 3퍼센트, 경과 후 '매월 0.67퍼센트'(최대 5년, 150만원 미만 제외)! 양소영 기출 10개년에 실린 2027 개정안에서는 기한 후 신고 감면이 1개월 내 50, 3개월 내 30, 6개월 내 20퍼센트, 수정신고는 90·75·50·30·20·10퍼센트, 과세전적부심사 청구 후 30일 초과 지연 시 납부지연가산세 50퍼센트 감면, 탈세제보 포상금 한도 폐지까지 반영됐어! 장부 5년 보존, 명령 위반 과태료 2천만원으로 완벽 종료!"}, {"subject": "business", "index": 1, "start": 0.0, "end": 19.73, "speaker": "효짱이", "text": "바닐라야, 오늘은 내가 첨부한 실제 경영학 단권화 원본 6쪽과 필수암기사항 3쪽·6쪽 내용만 100퍼센트 그대로 풀어서 복습하자. 임시 합본은 다 버리고, 실제 6쪽의 3대 주제인 인지적 평가이론, 직무특성이론, 조직시민행동 OCB를 제대로 씹어 먹어 보자!"}, {"subject": "business", "index": 2, "start": 19.73, "end": 37.13, "speaker": "바닐라", "text": "좋아! 먼저 데시의 인지적 평가이론. 이건 일상 경험으로 생각하면 절대 안 잊혀. 네가 원래 너무 좋아서 취미로 매일 그림을 그렸는데, 어느 날 누가 갑자기 그림 그릴 때마다 돈을 준다고 했어. 그러다 돈을 끊으면 어떻게 될까?"}, {"subject": "business", "index": 3, "start": 37.13, "end": 42.61, "speaker": "효짱이", "text": "어... 갑자기 재미가 없어지고, 돈 안 주면 그리기 싫어질 것 같은데?"}, {"subject": "business", "index": 4, "start": 42.61, "end": 77.13, "speaker": "바닐라", "text": "바로 그거야! 원래 내재적 동기가 있는 상태에서 돈이나 상 같은 외재적 보상이 개입하면, 사람은 자기 행동의 원인을 '재미있어서'가 아니라 '보상 때문에'라고 통제된 것으로 인지해 버려. 그래서 내재적 동기가 오히려 떨어지는 거야! 시험 함정 선지로 '외재적 보상과 내재적 동기가 동시에 증가한다'고 나오면 무조건 X! 게다가 더 무서운 건 보상을 다시 없애더라도 떨어졌던 내재적 동기가 원상복귀되지 않아. 이 이론이 나중에 자기결정이론으로 발전했지."}, {"subject": "business", "index": 5, "start": 77.13, "end": 87.95, "speaker": "효짱이", "text": "오, 취미에 돈 주면 망가진다! 이제 두 번째, 핵크만과 올드햄의 직무특성이론! 여기 원본 6쪽에 빨간 글씨랑 기출·응용 표시가 진짜 많잖아."}, {"subject": "business", "index": 6, "start": 87.95, "end": 108.09, "speaker": "바닐라", "text": "하나도 빼놓지 않고 다 짚어 줄게! 먼저 첫 번째 체크: 동기부여 이론 중에 '계량화 가능한 이론' 세 가지가 뭔지 알아? 기대이론, 공정성이론, 그리고 직무특성이론! 이 세 개는 수식으로 계산할 수 있어. 직무특성이론은 MPS, 즉 동기부여잠재지수 공식이 있지."}, {"subject": "business", "index": 7, "start": 108.09, "end": 112.34, "speaker": "효짱이", "text": "MPS 공식에서 다·정·중-의미가 어떻게 들어가는 거야?"}, {"subject": "business", "index": 8, "start": 112.34, "end": 143.16, "speaker": "바닐라", "text": "3분의 괄호 열고 기술다양성 더하기 과업정체성 더하기 과업중요성 괄호 닫고, 여기에 자율성 곱하고 피드백 곱하는 거야! 여기서 함정 두 개. 첫째, 앞글자 다·정·중이 '직무의 의미감'이라는 심리상태를 만드는데, 다양성만 '과업다양성'이 아니라 '기술다양성'이야! '과업다양성'이라고 슬쩍 바꿔 놓으면 바로 틀려. 둘째, 직무가 전문화·분업화될수록 반복 작업만 하니까 기술다양성이랑 과업정체성이 떨어져."}, {"subject": "business", "index": 9, "start": 143.16, "end": 148.23, "speaker": "효짱이", "text": "곱셈 구조라 피·자 중 하나만 0이어도 MPS가 0이 되는 거구나!"}, {"subject": "business", "index": 10, "start": 148.23, "end": 164.94, "speaker": "바닐라", "text": "정확해! 기술다양성·과업정체성·과업중요성 중 하나가 0이어도 나머지가 있으면 평균이 남으니까 MPS는 0이 아니야. 하지만 자율성이랑 피드백은 바깥에 곱해져 있으니까 둘 중 하나라도 0이면 MPS 전체가 0이 돼 버려!"}, {"subject": "business", "index": 11, "start": 164.94, "end": 172.75, "speaker": "효짱이", "text": "이제 원본 6쪽의 [기출]이랑 [응용] 함정 포인트! 조절변수랑 매개변수 구분하는 거 진짜 자주 틀려."}, {"subject": "business", "index": 12, "start": 172.75, "end": 193.43, "speaker": "바닐라", "text": "머릿속에 화살표를 딱 그려 봐. 왼쪽에 '핵심직무특성 5가지', 가운데에 '심리상태 3가지(의미감·책임감·결과인식)', 오른쪽에 '성과·만족'이 있어. 화살표가 핵심직무특성 → 심리상태 → 성과로 흘러가잖아. 이때 가운데 다리 역할을 하는 심리상태가 바로 '매개변수'야!"}, {"subject": "business", "index": 13, "start": 193.43, "end": 195.07, "speaker": "효짱이", "text": "그럼 조절변수는 뭐야?"}, {"subject": "business", "index": 14, "start": 195.07, "end": 222.88, "speaker": "바닐라", "text": "화살표 위에서 효과의 세기를 키우거나 줄여 주는 '개인의 성장욕구강도(GNS)'야! 직무특성과 심리상태 사이, 그리고 심리상태와 성과 사이 두 군데를 모두 조절하는 조절변수야. 성장욕구가 강한 사람은 직무특성을 풍부하게 바꿔 줬을 때 동기부여가 폭발하지만, 약한 사람은 별로 안 움직여. 그래서 직무설계를 할 때는 개인의 성장욕구강도를 '가장 먼저' 고려해야 해!"}, {"subject": "business", "index": 15, "start": 222.88, "end": 232.74, "speaker": "효짱이", "text": "아, 매개변수와 조절변수가 그림으로 딱 그려졌어! [응용] 포인트에 있던 직접·간접 효과랑 직무확대 vs 직무충실화도 설명해 줘."}, {"subject": "business", "index": 16, "start": 232.74, "end": 269.04, "speaker": "바닐라", "text": "응! 첫째, 5가지 핵심직무특성은 성과에 직접 영향을 주는 게 아니라, 반드시 매개변수인 심리상태를 거쳐서 '간접적으로' 영향을 줘. '직접 영향을 준다'고 하면 X! 둘째, 직무확대와 직무충실화 비교는 진짜 단골이야. 직무확대는 비슷한 수준의 일을 옆으로 늘리는 '수평적 확대'라서 기술다양성이랑 과업정체성만 높아져. 피드백이나 과업중요성을 높이는 게 아니야! 반면에 의사결정 권한이나 책임까지 위아래로 넓히는 '수직적 확대'인 직무충실화가 바로 '자율성'을 높이는 거야."}, {"subject": "business", "index": 17, "start": 269.04, "end": 278.77, "speaker": "효짱이", "text": "수평적 확대인 직무확대 = 기술다양성·과업정체성, 수직적 확대인 직무충실화 = 자율성! 이제 마지막 조직시민행동 OCB 5요소!"}, {"subject": "business", "index": 18, "start": 278.77, "end": 299.32, "speaker": "바닐라", "text": "OCB는 공식적인 보상 체계와 무관하게 구성원이 조직을 위해 자발적으로 하는 행동이야. 여기서 주의할 포인트! '직무만족과 무관하다'는 정리 문구도 원본 6쪽에 있으니까 같이 챙겨 둬. 구성요소 5가지는 필수암기사항 3쪽 8번이랑 똑같이 예의·이타·신사·성실·공익이야!"}, {"subject": "business", "index": 19, "start": 299.32, "end": 302.61, "speaker": "효짱이", "text": "다섯 개를 헷갈리지 않게 사례랑 짝지어 줘."}, {"subject": "business", "index": 20, "start": 302.61, "end": 328.5, "speaker": "바닐라", "text": "미리 알려주고 배려해서 갈등을 예방하는 게 '예의적 행동', 바쁜 동료를 직접 도와주는 게 '이타적 행동', 사소한 불평이나 남 악담을 하지 않고 참는 게 '신사적 행동', 회사 요구 수준 이상으로 지각 없이 봉사·노력하는 게 '성실한 행동', 조직 전체를 위해 책임의식을 갖고 솔선수범해서 회의나 제안에 참여하는 게 '공익적 행동'이야."}, {"subject": "business", "index": 21, "start": 328.5, "end": 338.36, "speaker": "효짱이", "text": "예의·이타·신사·성실·공익 5요소랑 직무특성이론 기출·응용 함정, 인지적 평가이론까지 원본 PDF 6쪽을 완전히 통째로 흡수했어!"}, {"subject": "review", "index": 1, "start": 0.0, "end": 14.38, "speaker": "효짱이", "text": "바닐라야, 망각곡선 복습도 단순 나열 말고 '왜 그렇게 되는지', '어디서 헷갈리는지', '유사 개념이랑 뭐가 다른지'로 새로 풀어 줘. 기한 도래 41건이랑 메모 5건 하나도 빼지 말고!"}, {"subject": "review", "index": 2, "start": 14.38, "end": 38.08, "speaker": "바닐라", "text": "좋아! 먼저 세법 의제매입세액 공제. 왜 공짜로 매입세액을 만들어 줄까? 면세농산물을 원재료로 쓰면 앞 단계 세금을 못 빼서 다음 단계에서 세금 위에 세금이 붙는 환수효과·누적효과가 터지거든. 반대로 이걸 가공 안 하고 '그대로 양도'하면 보호할 취지가 없으니까, 공제했던 세액을 납부세액에 도로 더하는 거야."}, {"subject": "review", "index": 3, "start": 38.08, "end": 45.07, "speaker": "효짱이", "text": "아, 원리를 아니까 외울 게 줄어드네! 과세전환이랑 비영업용 소형승용차도 그렇게 설명해 줘."}, {"subject": "review", "index": 4, "start": 45.07, "end": 73.7, "speaker": "바닐라", "text": "과세사업 전환 매입세액은 왜 '감가상각자산'만 문제 될까? 여러 해에 걸쳐 쓰는 자산이라 면세에서 과세로 바뀐 시점에 남은 가치만큼 혜택을 조정해 줘야 형평이 맞거든. 자동차는 개소세 과세대상이라도 운수업·임대업·운전학원업·경비업처럼 '직접 영업용'으로 쓰면 소비가 아니라 사업 수단이라 공제해 줘. 반대로 사장이 타는 비영업용 소형승용차만 개인 소비랑 섞이니까 막는 거야."}, {"subject": "review", "index": 5, "start": 73.7, "end": 79.04, "speaker": "효짱이", "text": "신용카드 발급세액공제랑 반품 수정세금계산서, 사업자등록 전 매입세액도!"}, {"subject": "review", "index": 6, "start": 79.04, "end": 106.99, "speaker": "바닐라", "text": "신용카드 발급세액공제는 영세 개인사업자한테 카드 단말기 쓰라고 주는 당근이라 '개인사업자 한정'이고 법인은 빠져. 반품(환입) 수정세금계산서는 실제로 반품 사건이 일어난 '환입된 날'을 작성일로 적어야 과세기간 귀속이 맞아. 등록 전 매입세액은 원칙 불공제지만, 공급시기가 속하는 과세기간 종료 후 '20일 이내'에 등록을 신청하면 선의의 신규 사업자를 구제해 줘!"}, {"subject": "review", "index": 7, "start": 106.99, "end": 114.66, "speaker": "효짱이", "text": "이제 상법으로 넘어가자! 신주발행무효의 소는 왜 소급효가 없고, 설립·결의·감자는 왜 소급효가 있어?"}, {"subject": "review", "index": 8, "start": 114.66, "end": 145.89, "speaker": "바닐라", "text": "신주는 이미 주식시장에서 수만 명이 사고팔아 버리니까 과거로 되돌리면 선의의 투자자가 줄도산해. 그래서 판결 확정 시 모두에게 효력 있는 대세효는 주되 소급효는 없애서 장래를 향해서만 무효로 해. 반면에 상법에서 소급효 있는 소송은 소·결·감, 즉 설립무효·주총결의취소·감자무효 세 개야! 그리고 감자할 때 회사 책임재산이 줄어드니까 채권자보호절차 이의제기기간 1개월 이상, 두문자는 인청·물조·분결·감·합!"}, {"subject": "review", "index": 9, "start": 145.89, "end": 152.05, "speaker": "효짱이", "text": "상법 메모에 있던 스톡옵션, 주총 소집통지, 이사 책임 면제도 비교해서 풀어 줘."}, {"subject": "review", "index": 10, "start": 152.05, "end": 191.78, "speaker": "바닐라", "text": "스톡옵션은 기존 주주 지분이 깎이니까 정관 규정 플러스 특별결의가 필요하고, 발행주식총수 100분의 10 초과 금지, 100분의 10 이상 주요주주 부여 금지야. 주총 소집통지는 원칙 2주 전이지만 자본금 10억 미만 소규모 회사는 주주 수가 적으니 10일 전까지 가능해. 그리고 진짜 단골 비교: 이사의 법령·정관 위반 책임! 회사에 대한 '내부 책임'은 피해자인 주주 전원이 동의하면 면제돼. 하지만 외부 '제3자 손해배상책임'은 주주들이 남의 권리를 포기해 줄 수 없으니까 총주주 동의가 있어도 절대 면제 안 돼!"}, {"subject": "review", "index": 11, "start": 191.78, "end": 197.94, "speaker": "효짱이", "text": "내부 책임은 면제 가능, 외부 제3자 책임은 면제 불가! 이제 재무관리 듀레이션!"}, {"subject": "review", "index": 12, "start": 197.94, "end": 222.05, "speaker": "바닐라", "text": "채권 가격은 금리와 시소처럼 반대로 움직여. 금리가 오르면 가격은 떨어지니까 가격변화율 공식에 무조건 마이너스 부호가 붙어! 포트폴리오 듀레이션은 각 채권 시장가치 비중의 가중평균, 수정듀레이션은 맥컬리 듀레이션을 1 플러스 만기수익률로 나눈 값, 그래서 가격변화율은 마이너스 수정듀레이션 곱하기 수익률 변동폭이야."}, {"subject": "review", "index": 13, "start": 222.05, "end": 227.94, "speaker": "효짱이", "text": "마지막 법인세 메모! 강제신고조정 대 결산조정, 그리고 채권자불분명 사채이자!"}, {"subject": "review", "index": 14, "start": 227.94, "end": 267.12, "speaker": "바닐라", "text": "두 개 구분하는 열쇠는 '회사의 선택권 유무'야. 회사가 장부에 비용으로 잡을지 말지 선택할 수 있으면 결산조정(유가증권·재고 평가손실, 퇴직급여충당금). 반대로 법상 이미 손실이나 한도초과가 확정돼서 장부에 안 적었어도 신고할 때 무조건 반영해야 하면 강제신고조정(소멸시효 완성 채권 대손금, 각종 준비금, 일시상각충당금, 업무용승용차 감가상각비)이야. 채권자불분명 사채이자는 이자 본체는 누구한테 갔는지 모르니 대표자 '상여', 원천징수세액은 이미 국가에 납부돼서 대표자 주머니로 안 갔으니 '기타사외유출'!"}, {"subject": "review", "index": 15, "start": 267.12, "end": 274.38, "speaker": "효짱이", "text": "와, 이렇게 왜 그런지랑 비교로 다시 들으니까 41건이랑 메모 5건이 진짜 안 까먹힐 것 같아!"}]</script>
+
+<script id="v14-shell-js">
+(function() {
+  const TRACKS = [
+    { key: 'sangbeop',  label: '상법(기업법1)', fileId: '1gS7MRUuhCsdMNfQbzVUmxrhHOPZZpzg5', local: './audio/sangbeop.mp3',  dur: 485.07 },
+    { key: 'sangbeop2', label: '기업법2',       fileId: '15035uMmApUfZasiRSx8V7fJAChFq_P8K', local: './audio/sangbeop2.mp3', dur: 323.08 },
+    { key: 'tax',       label: '세법',          fileId: '1VlzZRhAIj6s6TPEI3_f1-GFZBdYYwXT6', local: './audio/tax.mp3',       dur: 312.83 },
+    { key: 'business',  label: '경영학',        fileId: '1Xnjb0V9lYj5qZTGJNXqbhu7GHdue-yLa', local: './audio/business.mp3',  dur: 318.84 },
+    { key: 'review',    label: '망각곡선',      fileId: '1ZiVnpBj4gEHp0npL0iaH5o50qNB8Zehq', local: './audio/review.mp3',    dur: 259.99 },
+  ];
+  const COND_GREETS = {
+    '맑음': '"컨디션 최고! 오늘 핵심 1개 시원하게 끝내볼까요?"',
+    '보통': '"오늘도 한 걸음이면 충분해요."',
+    'PMS': '"무리하지 말고 가벼운 카드부터 천천히 풀어요."',
+    '최소유지': '"딱 5분, 출석만 찍어도 성공이에요 ✨"'
+  };
+  const ROUTINE_KEYS = [
+    { id: 'r1', key: 'sangbeop', label: '상법' },
+    { id: 'r2', key: 'sangbeop2', label: '기업법2' },
+    { id: 'r3', key: 'tax', label: '세법' },
+    { id: 'r4', key: 'business', label: '경영학' },
+    { id: 'r5', key: 'review', label: '망각곡선' },
+  ];
+
+  // Parse inline v5 subtitles (107 lines)
+  let ALL_SUBS = [];
+  try {
+    const raw = document.getElementById('v14-subtitles-data')?.textContent || '[]';
+    ALL_SUBS = JSON.parse(raw);
+  } catch (e) { ALL_SUBS = []; }
+
+  function kstToday() {
     try {
-      const parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).formatToParts(new Date());
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
       const y = parts.find(p => p.type === 'year').value;
       const m = parts.find(p => p.type === 'month').value;
       const d = parts.find(p => p.type === 'day').value;
-      const dateStr = `${y}-${m}-${d}`;
-      const wdIdx = new Date(`${dateStr}T12:00:00+09:00`).getDay();
-      const exam = new Date('2027-02-28T00:00:00+09:00');
-      const nowD = new Date(`${dateStr}T00:00:00+09:00`);
-      const dday = Math.max(0, Math.round((exam - nowD) / 86400000));
-      return { dateStr, wd: WD[wdIdx] || '', dday };
-    } catch {
-      const d = new Date();
-      return {
-        dateStr: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
-        wd: WD[d.getDay()], dday: 59
-      };
+      const iso = `${y}-${m}-${d}`;
+      const wd = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date());
+      const examMs = Date.parse('2027-02-28T00:00:00+09:00');
+      const nowMs = Date.parse(`${iso}T00:00:00+09:00`);
+      const dday = Math.max(0, Math.round((examMs - nowMs) / 86400000));
+      return { iso, wd, dday, label: `${iso} (${wd})`, ddayText: `D-${dday}` };
+    } catch (e) {
+      return { iso: '2027-01-01', wd: '금', dday: 58, label: '2027-01-01 (금)', ddayText: 'D-58' };
     }
   }
 
-  let pickOffset = 0;
-  function getTaskCandidates() {
-    const out = [];
-    const hjTitle = document.querySelector('#hj-root .hj-hero-title')?.textContent?.trim();
-    const hjMeta = document.querySelector('#hj-root .hj-hero-meta, #hj-root [class*="estimate"]')?.textContent?.trim();
-    if (hjTitle) out.push({ title: hjTitle, meta: hjMeta || '약 40분 · 지금 바로 시작' });
-    if (!out.length) {
-      out.push({ title: '거시 객관식 #107~123 (반단위)', meta: '약 40분 · 지금 바로 시작' });
-      out.push({ title: '2026-12-31 아침루틴 (v5)', meta: '약 30분 · 5과목' });
+  function fmtSec(s) {
+    s = Math.max(0, Math.floor(Number(s) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+  function escHtml(x) {
+    return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // Rename 기록 tab label to 포도알(기록) & update dynamic D-day in #v133-topbar
+  function patchTopBar() {
+    const t = kstToday();
+    const ddayEl = document.querySelector('#v133-topbar .v133-dday');
+    if (ddayEl) ddayEl.textContent = t.ddayText;
+    const recBtn = document.querySelector('#v133-topbar .v133-tab[data-tab="record"]');
+    if (recBtn) recBtn.textContent = '포도알(기록)';
+  }
+
+  // Gather real today tasks from legacy state
+  function getTodayTasksInfo() {
+    const t = kstToday();
+    let tasks = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem('banilra_study_v1') || localStorage.getItem('study_tracker_v1') || 'null');
+      if (raw && Array.isArray(raw.tasks)) tasks = raw.tasks;
+    } catch (e) {}
+    if (!tasks.length && window.state && Array.isArray(window.state.tasks)) tasks = window.state.tasks;
+    const active = tasks.filter(x => x && x.title && x.title !== '(삭제됨)' && !x.paused && (x.targetDate === t.iso || x.targetDate === '2026-12-31' || x.targetDate === '2026-12-30'));
+    const doneCount = active.filter(x => x.done).length;
+    const total = active.length;
+    const todo = active.filter(x => !x.done);
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    return { total, doneCount, pct, todo };
+  }
+
+  // Morning routine checked map
+  function getRoutineChecked() {
+    try {
+      const raw = JSON.parse(localStorage.getItem('v6_daily_state') || localStorage.getItem('banilra_v6_state') || '{}');
+      return raw.morningChecked || {};
+    } catch (e) { return {}; }
+  }
+  function getLocalRoutineChecked() {
+    try { return JSON.parse(localStorage.getItem('v14_routine_chk') || '{}'); } catch (e) { return {}; }
+  }
+  function toggleLocalRoutine(id) {
+    const m = getLocalRoutineChecked();
+    m[id] = !m[id];
+    localStorage.setItem('v14_routine_chk', JSON.stringify(m));
+    if (typeof window.__v6ToggleDailyRoutine === 'function') {
+      try { window.__v6ToggleDailyRoutine(id); } catch (e) {}
     }
-    return out;
+    renderTodayBento();
   }
 
-  function getProgressPct() {
-    const txt = document.querySelector('#hj-root')?.innerText || '';
-    const m = txt.match(/(\d+(?:\.\d+)?)%/);
-    return m ? Math.min(100, Math.max(0, Math.round(parseFloat(m[1])))) : 21;
+  let heroIdx = 0;
+  let timerSec = 0;
+  let timerId = null;
+  let nightRoom = localStorage.getItem('v14_room_bg') === 'night';
+  let curCond = localStorage.getItem('v14_cond') || '보통';
+
+  const FALLBACK_HERO = [
+    { title: 'Anki 경제학 기출 OX 새 카드 12개', sub: '가볍게 손 풀기 좋은 첫 카드예요. 끝내면 자동으로 다음 추천으로 넘어가요.' },
+    { title: '상법(기업법1) 하끝 OX 241~278 복습', sub: '아침루틴 크림 2단 조문노트와 팟캐스트를 함께 들어보세요.' },
+    { title: '법인세 계산문제 300+ 핵심 5문항', sub: '집중도가 올라왔을 때 딱 25분만 몰입해 보세요.' },
+  ];
+
+  function getAssets() {
+    return window.__ORIG_ASSETS__ || {};
   }
 
-  function getCharImgSrc() {
-    const img = document.querySelector('#app .char-sprite, #app img[alt*="캐릭터"]');
-    return img ? img.getAttribute('src') : '';
+  function updateRoomVisual() {
+    const assets = getAssets();
+    const bgEl = document.getElementById('v14-room-bg');
+    const chEl = document.getElementById('v14-room-char');
+    if (bgEl) bgEl.src = (nightRoom ? assets.bgNightLibrary : assets.bgBookroom) || assets.bgBookroom || '';
+    if (chEl) chEl.src = (timerId ? assets.charFocus : assets.charStanding) || assets.charStanding || '';
   }
 
-  function renderZen() {
-    let zen = document.getElementById('v135-zen-today');
-    if (!zen) {
-      zen = document.createElement('section');
-      zen.id = 'v135-zen-today';
-      document.body.appendChild(zen);
+  function renderTodayBento() {
+    const wrap = document.getElementById('v14-today-view');
+    if (!wrap) return;
+    const t = kstToday();
+    const info = getTodayTasksInfo();
+    const mc = Object.assign({}, getRoutineChecked(), getLocalRoutineChecked());
+    const rDone = ROUTINE_KEYS.filter(x => !!mc[x.id] || !!mc[x.key]).length;
+    const circ = 119.38;
+    const offset = circ - (circ * (info.pct || 0)) / 100;
+
+    const todoPool = info.todo.length ? info.todo.map(x => ({
+      title: x.title,
+      sub: `${x.estMin ? x.estMin + '분 예상 · ' : ''}${x.targetDate || t.iso} 목표 · 끝내면 다음 추천으로 넘어가요.`
+    })) : FALLBACK_HERO;
+    const hero = todoPool[heroIdx % todoPool.length];
+
+    const dateEl = document.getElementById('v14-date-title');
+    if (dateEl) dateEl.textContent = t.label;
+    const subEl = document.getElementById('v14-date-sub');
+    if (subEl) subEl.textContent = info.total ? `오늘 완료 ${info.doneCount}/${info.total}건 · ${timerId ? '집중 중' : '집중 준비됨'}` : (timerId ? '집중 타이머 실행 중' : '오늘도 가볍게 시작해요');
+    const ringEl = document.getElementById('v14-ring-fg');
+    if (ringEl) ringEl.setAttribute('stroke-dashoffset', String(offset));
+    const pctEl = document.getElementById('v14-ring-lbl');
+    if (pctEl) pctEl.textContent = `${info.pct}%`;
+    const rTxt = document.getElementById('v14-routine-cnt');
+    if (rTxt) rTxt.textContent = `${rDone}/5 완료 · 클릭해 토글`;
+    const rChips = document.getElementById('v14-routine-chips');
+    if (rChips) {
+      rChips.innerHTML = ROUTINE_KEYS.map(rk => {
+        const done = !!(mc[rk.id] || mc[rk.key]);
+        return `<button type="button" class="v14-subj-chip ${done ? 'done' : ''}" data-v14-r="${rk.id}"><span class="v14-subj-chk">${done ? '✓' : ''}</span><span>${rk.label}</span></button>`;
+      }).join('');
     }
-    const { dateStr, wd, dday } = kstTodayInfo();
-    const activeCond = localStorage.getItem(COND_KEY) || '보통';
-    const cands = getTaskCandidates();
-    const cur = cands[pickOffset % cands.length];
-    const pct = getProgressPct();
-    const r = 34, circ = 2 * Math.PI * r, off = circ * (1 - pct / 100);
-    const charSrc = getCharImgSrc();
+    const hTitle = document.getElementById('v14-hero-title');
+    if (hTitle) hTitle.textContent = hero.title;
+    const hSub = document.getElementById('v14-hero-sub');
+    if (hSub) hSub.textContent = hero.sub;
+    const moodLbl = document.getElementById('v14-mood-lbl');
+    if (moodLbl) moodLbl.textContent = curCond;
+    const greetEl = document.getElementById('v14-greet-txt');
+    if (greetEl) greetEl.textContent = COND_GREETS[curCond] || COND_GREETS['보통'];
+    wrap.querySelectorAll('.v14-cond-chip').forEach(b => b.classList.toggle('active', b.dataset.cond === curCond));
+    updateRoomVisual();
+  }
 
-    const dBadge = document.querySelector('#v133-topbar .v133-dday');
-    if (dBadge) dBadge.textContent = `D-${dday}`;
+  function toggleTimer() {
+    const pill = document.getElementById('v14-timer-pill');
+    const txt = document.getElementById('v14-timer-txt');
+    const btn = document.getElementById('v14-hero-start');
+    if (timerId) {
+      clearInterval(timerId); timerId = null;
+      window.__hjTimerRunning = false;
+      if (window.__v133SetFocusLock) window.__v133SetFocusLock(false);
+      if (pill) pill.classList.remove('running');
+      if (btn) btn.textContent = '▶ 딱 1개만 바로 시작';
+    } else {
+      window.__hjTimerRunning = true;
+      if (window.__v133SetFocusLock) window.__v133SetFocusLock(true);
+      if (pill) pill.classList.add('running');
+      if (btn) btn.textContent = '⏸ 집중 중 (일시정지)';
+      timerId = setInterval(() => {
+        timerSec++;
+        if (txt) txt.textContent = `${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`;
+      }, 1000);
+    }
+    updateRoomVisual();
+  }
 
-    zen.innerHTML = `
-      <div class="v135-zen-wrap">
-        <div class="v135-greet-card">
-          <div class="v135-greet-left">
-            ${charSrc ? `<img class="v135-avatar" src="${charSrc}" alt="바닐라 캐릭터">` : ''}
+  function mountTodayView() {
+    if (document.getElementById('v14-today-view')) return;
+    const div = document.createElement('section');
+    div.id = 'v14-today-view';
+    div.setAttribute('aria-label', '오늘 화면');
+    div.innerHTML = `
+      <div class="v14-today-inner">
+        <div class="v14-bento">
+          <aside class="v14-card v14-miniroom">
+            <div class="v14-room-stage">
+              <img id="v14-room-bg" class="v14-room-bg" alt="바닐라 미니룸 배경">
+              <div class="v14-room-vignette"></div>
+              <img id="v14-room-char" class="v14-room-char" alt="바닐라 원본 캐릭터">
+              <div class="v14-room-top">
+                <span class="v14-rpill">Lv.6 · 503XP</span>
+                <button type="button" class="v14-rpill btn" id="v14-room-bg-btn">낮/밤 방</button>
+              </div>
+            </div>
+            <div class="v14-mmeta">
+              <span><strong>누적 69일</strong> · 배지 4/6</span>
+              <span id="v14-mood-lbl">보통</span>
+            </div>
+            <p class="v14-mgreet" id="v14-greet-txt">"오늘도 한 걸음이면 충분해요."</p>
+            <div class="v14-cond-row" role="group" aria-label="오늘 컨디션">
+              <button type="button" class="v14-cond-chip" data-cond="맑음">맑음</button>
+              <button type="button" class="v14-cond-chip active" data-cond="보통">보통</button>
+              <button type="button" class="v14-cond-chip" data-cond="PMS">PMS</button>
+              <button type="button" class="v14-cond-chip" data-cond="최소유지">최소유지</button>
+            </div>
+            <div class="v14-anki-quiet">
+              <span>Anki 복습 연동</span>
+              <span>읽기 전용</span>
+            </div>
+          </aside>
+
+          <section class="v14-card v14-focus">
+            <div class="v14-focus-head">
+              <div class="v14-date-block">
+                <div class="v14-ring-wrap">
+                  <svg viewBox="0 0 48 48">
+                    <circle class="v14-ring-bg" cx="24" cy="24" r="19"></circle>
+                    <circle class="v14-ring-fg" id="v14-ring-fg" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"></circle>
+                  </svg>
+                  <div class="v14-ring-lbl" id="v14-ring-lbl">0%</div>
+                </div>
+                <div>
+                  <div class="v14-date-title" id="v14-date-title">2027-01-01 (금)</div>
+                  <div class="v14-date-sub" id="v14-date-sub">집중 준비됨</div>
+                </div>
+              </div>
+              <div class="v14-timer-pill" id="v14-timer-pill">
+                <span class="v14-timer-dot"></span>
+                <span id="v14-timer-txt">00:00</span>
+              </div>
+            </div>
+
             <div>
-              <div class="v135-date-big">${dateStr} (${wd}) <span>D-${dday}</span></div>
-              <p class="v135-greet-line">오늘도 딱 하나부터 차분히 시작해요 ✨</p>
+              <div class="v14-sec-micro">
+                <span>아침루틴 5과목</span>
+                <span id="v14-routine-cnt">0/5 완료 · 클릭해 토글</span>
+              </div>
+              <div class="v14-routine-chips" id="v14-routine-chips"></div>
             </div>
-          </div>
+
+            <div class="v14-hero-rec">
+              <span class="v14-hero-lbl">● 지금 이거부터</span>
+              <h1 class="v14-hero-title" id="v14-hero-title">불러오는 중...</h1>
+              <p class="v14-hero-sub" id="v14-hero-sub">끝내면 자동으로 다음 추천으로 넘어가요.</p>
+              <div class="v14-hero-actions">
+                <button type="button" class="v14-btn-primary" id="v14-hero-start">▶ 딱 1개만 바로 시작</button>
+                <button type="button" class="v14-btn-quiet" id="v14-hero-break">2~5분 환기</button>
+                <button type="button" class="v14-btn-quiet" id="v14-hero-next">다른 거</button>
+              </div>
+            </div>
+          </section>
         </div>
 
-        <div class="v135-cond-row" role="group" aria-label="오늘 컨디션">
-          ${CONDS.map(c => `<button class="v135-cond-btn ${c === activeCond ? 'active' : ''}" data-cond="${c}">${c}</button>`).join('')}
-        </div>
-
-        <div class="v135-hero-card">
-          <div class="v135-hero-top">
-            <div class="v135-ring-wrap">
-              <svg width="100%" height="100%" viewBox="0 0 82 82">
-                <circle cx="41" cy="41" r="${r}" fill="none" stroke="#1b3440" stroke-width="7"/>
-                <circle cx="41" cy="41" r="${r}" fill="none" stroke="#4ca892" stroke-width="7"
-                  stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
-                  transform="rotate(-90 41 41)"/>
-              </svg>
-              <div class="v135-ring-lbl">${pct}%<small>완료</small></div>
-            </div>
-            <div class="v135-hero-info">
-              <div class="v135-hero-eyebrow">지금 바로 할 일</div>
-              <h1 class="v135-hero-title">${cur.title.replace(/</g,'&lt;')}</h1>
-              <div class="v135-hero-meta">${cur.meta.replace(/</g,'&lt;')}</div>
-            </div>
-          </div>
-          <div class="v135-cta-row">
-            <button class="v135-cta-main" data-zen-act="start">▶ 딱 1개만 바로 시작</button>
-            <button class="v135-cta-sub" data-zen-act="next">다른 거</button>
-            <button class="v135-cta-sub" data-zen-act="done">✓ 끝냈어</button>
-          </div>
-        </div>
-
-        <div class="v135-footer-row">
-          <button class="v135-more-toggle" data-zen-act="more">더 보기 (할 일 · Anki · 아침루틴) ▾</button>
+        <div class="v14-more-wrap">
+          <button type="button" class="v14-more-btn" id="v14-more-toggle">더 보기 (할 일 · Anki · 아침루틴) ▾</button>
         </div>
       </div>
     `;
+    document.body.appendChild(div);
 
-    zen.onclick = (e) => {
-      const cBtn = e.target.closest('[data-cond]');
-      if (cBtn) { localStorage.setItem(COND_KEY, cBtn.dataset.cond); renderZen(); return; }
-      const act = e.target.closest('[data-zen-act]')?.dataset?.zenAct;
-      if (!act) return;
-      if (act === 'start') {
-        zen.hidden = true;
-        const startBtn = [...document.querySelectorAll('#hj-root button')].find(b => /시작|집중/.test(b.textContent || ''));
-        if (startBtn) startBtn.click();
-        else if (window.__hjGoFocus) window.__hjGoFocus();
-      } else if (act === 'next') { pickOffset++; renderZen(); }
-      else if (act === 'done') {
-        const doneBtn = [...document.querySelectorAll('#hj-root button')].find(b => /끝냈어/.test(b.textContent || ''));
-        if (doneBtn) doneBtn.click();
-        pickOffset++; setTimeout(renderZen, 120);
-      } else if (act === 'more') {
-        window.__v135ExplicitLegacy = true;
-        zen.hidden = true;
-        document.body.classList.remove('hj-active');
+    // Back-to-today floating pill when legacy #app is open
+    if (!document.getElementById('v14-back-today')) {
+      const back = document.createElement('button');
+      back.id = 'v14-back-today';
+      back.type = 'button';
+      back.textContent = '← 오늘 화면으로';
+      back.onclick = () => {
+        document.body.classList.add('hj-active');
+        div.hidden = false;
+        renderTodayBento();
+      };
+      document.body.appendChild(back);
+    }
+
+    div.addEventListener('click', (e) => {
+      const cBtn = e.target.closest('.v14-cond-chip[data-cond]');
+      if (cBtn) { curCond = cBtn.dataset.cond; localStorage.setItem('v14_cond', curCond); renderTodayBento(); return; }
+      const rBtn = e.target.closest('.v14-subj-chip[data-v14-r]');
+      if (rBtn) { toggleLocalRoutine(rBtn.dataset.v14R); return; }
+    });
+    document.getElementById('v14-room-bg-btn').onclick = () => {
+      nightRoom = !nightRoom;
+      localStorage.setItem('v14_room_bg', nightRoom ? 'night' : 'day');
+      updateRoomVisual();
+    };
+    document.getElementById('v14-hero-start').onclick = toggleTimer;
+    document.getElementById('v14-hero-break').onclick = () => {
+      const sub = document.getElementById('v14-hero-sub');
+      if (sub) sub.textContent = '2~5분 가벼운 스트레칭 & 물 한 잔 시간이에요 💧';
+    };
+    document.getElementById('v14-hero-next').onclick = () => { heroIdx++; renderTodayBento(); };
+    document.getElementById('v14-more-toggle').onclick = () => {
+      div.hidden = true;
+      document.body.classList.remove('hj-active');
+      window.scrollTo(0, 0);
+    };
+
+    // Hide v14-today-view when another overlay tab is clicked
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('#v133-topbar .v133-tab[data-tab]');
+      if (!tab) return;
+      const tname = tab.dataset.tab;
+      if (tname === 'today') {
+        document.body.classList.add('hj-active');
+        div.hidden = false;
+        renderTodayBento();
+      } else {
+        div.hidden = true;
+      }
+    }, true);
+
+    // Ensure initial load shows Today Bento cleanly
+    document.body.classList.add('hj-active');
+    div.hidden = false;
+    renderTodayBento();
+  }
+
+  // ── Persistent Bottom Floating Podcast BGM Bar + Real-Time Synced Subtitle ──
+  let curTrackIdx = 0;
+  let subOn = true;
+  const SPEEDS = [1.0, 1.25, 1.5];
+  let speedIdx = 0;
+  let driveMode = false;
+
+  function getTrackLines(subjKey) {
+    const src = (window.__MR_LATEST__ && Array.isArray(window.__MR_LATEST__.lines) && window.__MR_LATEST__.lines.length)
+      ? window.__MR_LATEST__.lines : ALL_SUBS;
+    return src.filter(l => l.subject === subjKey);
+  }
+
+  function getActiveTrackMeta(idx) {
+    const base = TRACKS[idx] || TRACKS[0];
+    const cloudMeta = window.__MR_LATEST__ && window.__MR_LATEST__.meta && window.__MR_LATEST__.meta[base.key];
+    const fid = (cloudMeta && (cloudMeta.fileId || cloudMeta.mp3Id || cloudMeta.driveId)) || base.fileId;
+    const local = (cloudMeta && cloudMeta.localUrl) || base.local;
+    return { ...base, fileId: fid, local };
+  }
+
+  function mountDock() {
+    if (document.getElementById('v14-dock')) return;
+    const dock = document.createElement('div');
+    dock.id = 'v14-dock';
+    dock.innerHTML = `
+      <div class="v14-sub-bar" id="v14-sub-bar">
+        <span class="v14-spk-badge hyojjang" id="v14-spk-badge">효짱이</span>
+        <div class="v14-sub-text" id="v14-sub-text">재생 버튼을 누르면 실시간 자막이 싱크돼요.</div>
+        <span class="v14-sub-idx" id="v14-sub-idx">0/0</span>
+      </div>
+      <div class="v14-bgm-bar">
+        <button type="button" class="v14-play-btn" id="v14-play-btn" aria-label="재생/일시정지">▶</button>
+        <select class="v14-track-sel" id="v14-track-sel" aria-label="과목 오디오 선택">
+          ${TRACKS.map((t, i) => `<option value="${i}">${t.label}</option>`).join('')}
+        </select>
+        <div class="v14-scrub-wrap">
+          <input type="range" id="v14-scrub" min="0" max="485" step="0.5" value="0" aria-label="재생 위치">
+          <span class="v14-time-lbl" id="v14-time-lbl">0:00 / 8:05</span>
+        </div>
+        <button type="button" class="v14-dock-btn" id="v14-speed-btn">1.0x</button>
+        <button type="button" class="v14-dock-btn active" id="v14-sub-toggle">자막 ON</button>
+        <button type="button" class="v14-dock-btn" id="v14-sub-all">전체 자막</button>
+        <button type="button" class="v14-dock-btn" id="v14-drive-btn">Drive</button>
+        <a class="v14-dock-btn" id="v14-open-btn" target="_blank" rel="noopener">새 탭</a>
+        <button type="button" class="v14-dock-btn" id="v14-dock-fold" title="자막 바 접기/펼치기">▾</button>
+      </div>
+      <div id="v14-drive-fallback">
+        <div class="v14-fb-msg" id="v14-fb-msg">Google Drive 임베드 플레이어 사용 중</div>
+        <div id="v14-drive-frame-host"></div>
+      </div>
+      <audio id="v14-bgm-audio" preload="metadata" style="display:none;"></audio>
+    `;
+    document.body.appendChild(dock);
+
+    // Subtitle Modal
+    const modal = document.createElement('div');
+    modal.id = 'v14-sub-modal';
+    modal.innerHTML = `
+      <div class="v14-sub-modal-box">
+        <div class="v14-sub-modal-head">
+          <strong id="v14-sub-modal-title" style="font-size:14px;">전체 자막</strong>
+          <button type="button" class="v14-dock-btn" id="v14-sub-modal-close">닫기</button>
+        </div>
+        <div class="v14-sub-modal-list" id="v14-sub-modal-list"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const audio = document.getElementById('v14-bgm-audio');
+    const playBtn = document.getElementById('v14-play-btn');
+    const sel = document.getElementById('v14-track-sel');
+    const scrub = document.getElementById('v14-scrub');
+    const timeLbl = document.getElementById('v14-time-lbl');
+    const fbWrap = document.getElementById('v14-drive-fallback');
+    const fbMsg = document.getElementById('v14-fb-msg');
+    const fbHost = document.getElementById('v14-drive-frame-host');
+    const openBtn = document.getElementById('v14-open-btn');
+
+    function syncSubtitle() {
+      const tr = getActiveTrackMeta(curTrackIdx);
+      const lines = getTrackLines(tr.key);
+      const ct = Number(audio.currentTime) || 0;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tr.dur;
+      scrub.max = String(dur);
+      scrub.value = String(Math.min(ct, dur));
+      timeLbl.textContent = `${fmtSec(ct)} / ${fmtSec(dur)}`;
+      const badge = document.getElementById('v14-spk-badge');
+      const txt = document.getElementById('v14-sub-text');
+      const idxEl = document.getElementById('v14-sub-idx');
+      if (!lines.length) {
+        if (txt) txt.textContent = '이 과목 자막이 없어요.';
+        if (idxEl) idxEl.textContent = '0/0';
+        return;
+      }
+      let activeIdx = lines.findIndex(l => ct >= Number(l.start || 0) && ct < Number(l.end || 9999));
+      if (activeIdx === -1) activeIdx = ct > 0 ? lines.length - 1 : 0;
+      const cur = lines[activeIdx];
+      const isVanilla = (cur.speaker || '').includes('바닐라');
+      if (badge) {
+        badge.textContent = cur.speaker || '효짱이';
+        badge.className = `v14-spk-badge ${isVanilla ? 'vanilla' : 'hyojjang'}`;
+      }
+      if (txt) txt.textContent = cur.text || '';
+      if (idxEl) idxEl.textContent = `${activeIdx + 1}/${lines.length}`;
+    }
+
+    function showDriveIframe(msg) {
+      const tr = getActiveTrackMeta(curTrackIdx);
+      driveMode = true;
+      audio.pause();
+      playBtn.textContent = '▶';
+      fbWrap.style.display = 'block';
+      fbMsg.textContent = msg || 'Google Drive 임베드 플레이어 사용 중';
+      fbHost.innerHTML = `<iframe src="https://drive.google.com/file/d/${tr.fileId}/preview" allow="autoplay" allowfullscreen style="width:100%;height:78px;border:1px solid rgba(255,255,255,0.16);border-radius:10px;background:#0b181c;"></iframe>`;
+      document.getElementById('v14-drive-btn').classList.add('active');
+    }
+
+    function hideDriveIframe() {
+      driveMode = false;
+      fbWrap.style.display = 'none';
+      fbHost.innerHTML = '';
+      document.getElementById('v14-drive-btn').classList.remove('active');
+    }
+
+    function loadTrack(idx, autoPlay) {
+      curTrackIdx = idx;
+      sel.value = String(idx);
+      const tr = getActiveTrackMeta(idx);
+      hideDriveIframe();
+      openBtn.href = `https://drive.google.com/file/d/${tr.fileId}/view`;
+      audio.dataset.fallback = `https://drive.google.com/uc?export=download&id=${tr.fileId}`;
+      audio.dataset.triedFb = '0';
+      audio.src = tr.local || audio.dataset.fallback;
+      audio.playbackRate = SPEEDS[speedIdx];
+      syncSubtitle();
+      if (autoPlay) audio.play().catch(() => {});
+    }
+
+    audio.addEventListener('error', () => {
+      const fb = audio.dataset.fallback;
+      if (audio.dataset.triedFb !== '1' && fb && audio.src !== fb) {
+        audio.dataset.triedFb = '1';
+        audio.src = fb;
+        audio.load();
+      } else {
+        showDriveIframe('직접 오디오 재생이 제한되어 Google Drive 플레이어로 자동 전환했어요.');
+      }
+    });
+    audio.addEventListener('timeupdate', syncSubtitle);
+    audio.addEventListener('loadedmetadata', syncSubtitle);
+    audio.addEventListener('play', () => { playBtn.textContent = '⏸'; });
+    audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+
+    playBtn.onclick = () => {
+      if (driveMode) { hideDriveIframe(); }
+      if (audio.paused) audio.play().catch(() => showDriveIframe('브라우저 자동재생이 제한되어 Drive 플레이어를 열었어요.'));
+      else audio.pause();
+    };
+    sel.onchange = () => loadTrack(Number(sel.value), false);
+    scrub.oninput = () => { audio.currentTime = Number(scrub.value); syncSubtitle(); };
+    document.getElementById('v14-speed-btn').onclick = (e) => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      const sp = SPEEDS[speedIdx];
+      audio.playbackRate = sp;
+      e.target.textContent = `${sp.toFixed(sp === 1.25 ? 2 : 1)}x`;
+    };
+    document.getElementById('v14-sub-toggle').onclick = (e) => {
+      subOn = !subOn;
+      document.getElementById('v14-sub-bar').classList.toggle('hidden', !subOn);
+      e.target.classList.toggle('active', subOn);
+      e.target.textContent = subOn ? '자막 ON' : '자막 OFF';
+    };
+    document.getElementById('v14-drive-btn').onclick = () => {
+      if (driveMode) hideDriveIframe();
+      else showDriveIframe('Google Drive 임베드 플레이어 사용 중');
+    };
+    document.getElementById('v14-dock-fold').onclick = (e) => {
+      const col = dock.classList.toggle('collapsed');
+      e.target.textContent = col ? '▴' : '▾';
+    };
+    document.getElementById('v14-sub-all').onclick = () => {
+      const tr = getActiveTrackMeta(curTrackIdx);
+      const lines = getTrackLines(tr.key);
+      document.getElementById('v14-sub-modal-title').textContent = `${tr.label} 전체 자막 (${lines.length}줄)`;
+      const list = document.getElementById('v14-sub-modal-list');
+      const ct = Number(audio.currentTime) || 0;
+      list.innerHTML = lines.map((l, i) => {
+        const isV = (l.speaker || '').includes('바닐라');
+        const cur = ct >= Number(l.start || 0) && ct < Number(l.end || 9999);
+        return `<button type="button" class="v14-sub-item ${cur ? 'current' : ''}" data-jump="${Number(l.start || 0)}">
+          <span class="v14-spk-badge ${isV ? 'vanilla' : 'hyojjang'}">${escHtml(l.speaker || '효짱이')}</span>
+          <span style="flex:1;"><strong style="color:#93aeb6;font-size:11px;margin-right:6px;">${fmtSec(l.start)}</strong>${escHtml(l.text || '')}</span>
+        </button>`;
+      }).join('');
+      list.querySelectorAll('[data-jump]').forEach(b => {
+        b.onclick = () => {
+          audio.currentTime = Number(b.dataset.jump || 0);
+          syncSubtitle();
+          modal.classList.remove('open');
+          if (audio.paused && !driveMode) audio.play().catch(() => {});
+        };
+      });
+      modal.classList.add('open');
+    };
+    document.getElementById('v14-sub-modal-close').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+
+    loadTrack(0, false);
+  }
+
+  // ── Cream 2-column foldable Lecture Note tab injection inside 아침루틴 (#v131-mr-overlay) ──
+  function injectCreamLectureNoteBtn() {
+    const ov = document.getElementById('v131-mr-overlay');
+    if (!ov || getComputedStyle(ov).display === 'none') return;
+    const modes = ov.querySelector('.v131-modes');
+    if (!modes || modes.querySelector('#v14-cream-note-btn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v14-cream-note-btn';
+    btn.type = 'button';
+    btn.className = 'v131-btn';
+    btn.style.cssText = 'border-color:#f4d35e;color:#f5d173;';
+    btn.textContent = '조문노트 (크림 2단)';
+    btn.onclick = () => {
+      const body = ov.querySelector('.v131-body');
+      if (!body) return;
+      modes.querySelectorAll('.v131-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const activeSubjBtn = ov.querySelector('[data-v131-subj].gold');
+      const sk = activeSubjBtn ? activeSubjBtn.dataset.v131Subj : 'sangbeop';
+      if (sk === 'sangbeop') {
+        body.innerHTML = `<iframe class="v14-cream-frame" src="./data/sangbeop_lecture_note_20261231.html" title="상법 크림 2단 펼침 조문노트"></iframe>`;
+      } else {
+        const md = (window.__MR_LATEST__ && window.__MR_LATEST__.noteMd) || '';
+        const secs = md.split(/\n(?=##\s+)/).filter(Boolean);
+        body.innerHTML = `<div class="v14-cream-paper">${secs.map((sec, idx) => {
+          const lines = sec.trim().split('\n');
+          const title = lines[0].replace(/^#+\s*/, '');
+          const rest = lines.slice(1).join('\n').trim().replace(/</g, '&lt;').replace(/\n/g, '<br>');
+          return `<details class="v14-cream-card" ${idx < 2 ? 'open' : ''}><summary>${escHtml(title)}</summary><div class="v14-cream-body">${rest}</div></details>`;
+        }).join('')}</div>`;
       }
     };
-  }
-
-  function ensureBackBtn() {
-    if (document.getElementById('v135-back-zen')) return;
-    const b = document.createElement('button');
-    b.id = 'v135-back-zen';
-    b.textContent = '← 오늘 화면으로';
-    b.onclick = () => {
-      window.__v135ExplicitLegacy = false;
-      document.body.classList.add('hj-active');
-      const zen = document.getElementById('v135-zen-today');
-      if (zen) { zen.hidden = false; renderZen(); }
-    };
-    document.body.appendChild(b);
-  }
-
-  function syncZenWithOverlays() {
-    const zen = document.getElementById('v135-zen-today');
-    if (!zen) return;
-    const mr = document.getElementById('v131-mr-overlay');
-    const rt = document.getElementById('v125-modal-root');
-    const st = document.getElementById('v133-settings-overlay');
-    const stOpen = st && !st.hidden;
-    const fs = document.getElementById('hj-focus-fs');
-    const fsOpen = fs && getComputedStyle(fs).display !== 'none';
-    zen.hidden = !(document.body.classList.contains('hj-active') && !mr && !rt && !stOpen && !fsOpen);
+    modes.prepend(btn);
   }
 
   function boot() {
-    document.body.classList.add('hj-active');
-    renderZen();
-    ensureBackBtn();
-    setInterval(syncZenWithOverlays, 300);
-    const origGo = window.__v133GoTab;
-    if (typeof origGo === 'function' && !window.__v135WrappedGo) {
-      window.__v135WrappedGo = true;
-      window.__v133GoTab = (tab) => {
-        if (tab === 'today') {
-          window.__v135ExplicitLegacy = false;
-          origGo('today');
-          const zen = document.getElementById('v135-zen-today');
-          if (zen) { zen.hidden = false; renderZen(); }
-        } else {
-          const zen = document.getElementById('v135-zen-today');
-          if (zen) zen.hidden = true;
-          origGo(tab);
-        }
-      };
-    }
+    patchTopBar();
+    mountTodayView();
+    mountDock();
+    setInterval(injectCreamLectureNoteBtn, 500);
+    // Re-sync after legacy assets finish initializing
+    setTimeout(() => { patchTopBar(); renderTodayBento(); }, 600);
+    setTimeout(() => { updateRoomVisual(); }, 1500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  setTimeout(boot, 350);
-  setTimeout(() => { renderZen(); syncZenWithOverlays(); }, 900);
 })();
 </script>
-<!-- _V135_CLEAN_END -->
+<!-- _V14_SHELL_END -->
+<!-- _V141_UPGRADE_START -->
+<style id="v141-upgrade-style">
+  /* 1. Top Slim Marathon Bar (#v141-marathon-bar) */
+  #v141-marathon-bar {
+    position: fixed; top: 48px; left: 0; right: 0; z-index: 95900;
+    background: rgba(11, 24, 28, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 5px 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  }
+  body.hj-active > #v141-marathon-bar { display: flex !important; }
+  .v141-mwrap {
+    width: 100%; max-width: 1140px;
+    background: #102026; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 5px 14px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
+  }
+  .v141-mrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .v141-mlbl { font-size: 11px; color: #93aeb6; white-space: nowrap; flex-shrink: 0; }
+  .v141-mlbl strong { color: #edf6f7; font-size: 12px; margin-left: 4px; }
+  .v141-mlbl strong.today-zero { color: #fbbf24; }
+  .v141-mtrack {
+    position: relative; flex: 1; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.09); overflow: visible; min-width: 60px;
+  }
+  .v141-mfill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #14b8a6, #6ee7b7);
+  }
+  .v141-mfill.today { background: linear-gradient(90deg, #fbbf24, #fde68a); }
+  .v141-runner {
+    position: absolute; top: -15px; width: 20px; height: 20px;
+    transform: translateX(-50%); object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none;
+  }
+  .v141-msum {
+    font-size: 11px; color: #93aeb6; white-space: nowrap; text-align: right;
+  }
+  .v141-msum strong { color: #edf6f7; }
+
+  /* Push main views down for 48px topbar + ~52px slim marathon bar */
+  #v14-today-view { top: 102px !important; padding-top: 14px !important; }
+  body:not(.hj-active) #app { padding-top: 110px !important; }
+  #v131-mr-overlay { top: 102px !important; height: calc(100vh - 102px) !important; }
+  #v125-modal-root { top: 102px !important; height: calc(100vh - 102px) !important; }
+
+  /* 2. 효짱 소식 card under Left Miniroom */
+  .v141-left-col { display: flex; flex-direction: column; gap: 12px; }
+  .v141-news-card {
+    background: #132830; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .v141-news-av {
+    width: 34px; height: 34px; border-radius: 10px;
+    object-fit: cover; background: #1c3540; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .v141-news-body { flex: 1; min-width: 0; }
+  .v141-news-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .v141-news-name { font-size: 11.5px; font-weight: 800; color: #fbbf24; }
+  .v141-news-pill {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); color: #cbd5e1;
+  }
+  .v141-news-txt { font-size: 12px; color: #edf6f7; line-height: 1.38; margin: 0; }
+  .v141-news-next {
+    background: transparent; border: 1px solid rgba(255,255,255,0.12);
+    color: #93aeb6; border-radius: 999px; padding: 3px 8px;
+    font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .v141-news-next:hover { color: #fff; border-color: rgba(255,255,255,0.28); }
+
+  /* 3. Coral primary CTA on 오늘 Hero (12.51.47) + 5 Timeblock Goals */
+  .v14-right-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .v141-coral-cta {
+    background: linear-gradient(135deg, #e14658 0%, #ef4444 100%) !important;
+    color: #ffffff !important; border: 1px solid #fb7185 !important;
+    border-radius: 999px !important; padding: 12px 24px !important;
+    font-size: 14.5px !important; font-weight: 800 !important;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.36) !important;
+    cursor: pointer !important;
+  }
+  .v141-coral-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  .v141-blocks-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .v141-block {
+    background: #132830; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; overflow: hidden;
+  }
+  .v141-block.current {
+    border-color: rgba(45, 212, 191, 0.38);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .v141-block-head {
+    width: 100%; background: transparent; border: none; color: inherit;
+    padding: 11px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; text-align: left;
+  }
+  .v141-block-head:hover { background: rgba(255,255,255,0.025); }
+  .v141-block-title { font-size: 13px; font-weight: 800; color: #edf6f7; display: flex; align-items: center; gap: 8px; }
+  .v141-block-now {
+    font-size: 10.5px; font-weight: 800; color: #5eead4;
+  }
+  .v141-block-time { font-size: 11.5px; font-weight: 600; color: #93aeb6; }
+  .v141-block-meta { font-size: 11.5px; color: #93aeb6; white-space: nowrap; }
+  .v141-block-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .v141-block.collapsed .v141-block-body { display: none; }
+  .v141-task-row {
+    background: #102127; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 10px 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .v141-task-row.hero-match { border-color: rgba(45, 212, 191, 0.45); background: rgba(45, 212, 191, 0.06); }
+  .v141-task-main { min-width: 0; flex: 1; }
+  .v141-task-title { font-size: 13px; font-weight: 700; color: #edf6f7; }
+  .v141-task-sub { font-size: 11px; color: #93aeb6; margin-top: 2px; }
+  .v141-task-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .v141-late-badge {
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(239, 68, 68, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35);
+  }
+  .v141-act-lbl {
+    font-size: 11.5px; font-weight: 700; color: #5eead4; background: transparent;
+    border: none; cursor: pointer; white-space: nowrap;
+  }
+  .v141-act-btn {
+    background: #1c3a44; color: #edf6f7; border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
+  /* 4. 아침루틴 tone harmony for 백지복습 & OX panels */
+  #v131-mr-overlay .v131-card {
+    background: #142730 !important; border-color: rgba(253, 251, 245, 0.14) !important;
+    border-radius: 14px !important;
+  }
+  #v131-mr-overlay .v131-blank-card, #v131-mr-overlay .v131-ox-card {
+    background: #fdfbf5 !important; color: #1e242c !important;
+    border: 1px solid rgba(168, 152, 122, 0.36) !important; border-radius: 12px !important;
+  }
+  #v131-mr-overlay .v131-ox-card *, #v131-mr-overlay .v131-blank-card * { color: inherit; }
+
+  /* 5. 회독표 12.56.17 table layout polish */
+  #v125-modal-root .v125-head { background: #102026 !important; border-bottom: 1px solid rgba(255,255,255,0.08) !important; }
+  #v125-modal-root table { width: 100%; border-collapse: separate; border-spacing: 0 5px; }
+  #v125-modal-root tbody tr { background: #132830 !important; border: 1px solid rgba(255,255,255,0.08); }
+  #v125-modal-root tbody td { padding: 7px 8px !important; }
+  #v125-modal-root input[type="text"], #v125-modal-root select {
+    background: #0e1e24 !important; color: #edf6f7 !important;
+    border: 1px solid rgba(255,255,255,0.12) !important; border-radius: 8px !important;
+  }
+
+  /* 6. 포도알(기록) 7-day bar chart + summary 3 cards (12.56.42) */
+  #v141-record-panel {
+    margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  .v141-sum3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .v141-sum-card {
+    background: #132830; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .v141-sum-lbl { font-size: 11px; color: #93aeb6; margin-bottom: 4px; }
+  .v141-sum-val { font-size: 20px; font-weight: 800; color: #edf6f7; }
+  .v141-chart-card {
+    background: #132830; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 14px 16px;
+  }
+  .v141-bars {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .v141-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .v141-bar-top { font-size: 10.5px; color: #cbd5e1; white-space: nowrap; }
+  .v141-bar-box {
+    position: relative; width: 100%; height: 68px; border-radius: 10px;
+    background: #0d1c22; border: 1px solid rgba(255,255,255,0.07); overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .v141-bar-box.today { border-color: #fbbf24; }
+  .v141-bar-dash {
+    position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(251, 191, 36, 0.72);
+    pointer-events: none;
+  }
+  .v141-bar-fill {
+    width: 100%; background: linear-gradient(180deg, #fcd34d, #f59e0b);
+    border-radius: 6px 6px 0 0;
+  }
+  .v141-bar-day { font-size: 11px; font-weight: 700; color: #edf6f7; }
+  .v141-bar-min { font-size: 9.5px; color: #67838c; white-space: nowrap; }
+
+  /* 7. 설정 wide miniroom showcase + theme toggle (12.57.04) */
+  #v141-settings-extra {
+    margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .v141-theme-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #132830; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 12px 16px;
+  }
+  .v141-theme-pills {
+    display: flex; gap: 4px; background: #0d1c22; padding: 3px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .v141-tbtn {
+    border: none; background: transparent; color: #93aeb6;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 13px;
+  }
+  .v141-tbtn.active { background: #1c4a46; color: #5eead4; }
+  .v141-wide-room {
+    position: relative; width: 100%; aspect-ratio: 16 / 7; max-height: 290px;
+    border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
+    background: #0d1820;
+  }
+  .v141-wide-room img.bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v141-wide-room img.ch {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    height: 76%; width: auto; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+  }
+
+  /* Responsive mobile 390px */
+  @media (max-width: 780px) {
+    #v141-marathon-bar { padding: 4px 8px; }
+    .v141-mwrap { grid-template-columns: 1fr; padding: 5px 10px; gap: 3px; }
+    .v141-msum { text-align: left; font-size: 10px; }
+    #v14-today-view { top: 118px !important; }
+    .v141-sum3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .v141-sum-val { font-size: 15px; }
+    .v141-bars { gap: 4px; }
+    .v141-bar-min, .v141-bar-top { font-size: 8.5px; }
+  }
+</style>
+
+<script id="v141-upgrade-js">
+(function() {
+  const NEWS_ITEMS = [
+    "내일 '원가 시작 (얇은 객관식 2회독)' 확인해.",
+    "상법 크림 2단 조문노트와 팟캐스트 자막이 자동 연동돼요.",
+    "오늘도 딱 2분만 켜기! 시작하면 집중 잠금으로 지켜줄게."
+  ];
+  let newsIdx = 0;
+
+  const BLOCKS = [
+    { key: 'morning', label: '아침 목표', range: '08:45~10:20', start: 8*60+45, end: 10*60+20, items: [
+      { title: '아침루틴 (상법·기업법2·망각곡선·세법·경영학)', sub: '오늘 1/1 남은 5과목 · 보던 단계부터 이어서', act: '이어서 하기 →', action: 'morning' },
+      { title: '법인세 계산문제 300+ CH02', sub: '세법 > 계산문제 300+ · 약 32분', act: '먼저', action: 'start' },
+    ]},
+    { key: 'am', label: '오전 목표', range: '10:20~13:15', start: 10*60+20, end: 13*60+15, items: [
+      { title: '상법 강의 30강 제3편 회사법(제462조의3~)', sub: '상법 > 상법 강의 완강 · 약 50분', late: '아침에서 밀림', act: '지금 이거', hero: true },
+      { title: '미시 #1~#17 문제 풀이 (반 단위)', sub: '경제학 > 미시 객관식 · 약 49분', act: '먼저' },
+      { title: '미시 #18~#32 문제 풀이 (반 단위)', sub: '경제학 > 미시 객관식 · 약 44분', act: '먼저' },
+    ]},
+    { key: 'pm', label: '오후 목표', range: '14:10~17:20', start: 14*60+10, end: 17*60+20, items: [
+      { title: '잼관 객 ch 14 #1~15 (반단위)', sub: '재무관리 > 재무관리 객관식 · 약 45분', act: '먼저' },
+      { title: '잼관 객 ch 14 #16~29 (반단위)', sub: '재무관리 > 재무관리 객관식 · 약 42분', act: '먼저' },
+    ]},
+    { key: 'eve', label: '저녁 목표', range: '17:40~19:00', start: 17*60+40, end: 19*60, items: [
+      { title: '기베 계산문제 #1~35 풀이+오답 (평일 1/12)', sub: '재무회계 > 기베 · 약 2시간 16분', act: '먼저' },
+    ]},
+    { key: 'night', label: '밤 목표', range: '21:40~23:00', start: 21*60+40, end: 23*60, items: [] },
+  ];
+
+  function getKstMinutes() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      const h = Number(parts.find(p => p.type === 'hour').value);
+      const m = Number(parts.find(p => p.type === 'minute').value);
+      return h * 60 + m;
+    } catch (e) { return 12 * 60; }
+  }
+  function currentBlockKey() {
+    const mins = getKstMinutes();
+    if (mins < 10*60+20) return 'morning';
+    if (mins < 14*60+10) return 'am';
+    if (mins < 17*60+40) return 'pm';
+    if (mins < 21*60+40) return 'eve';
+    return 'night';
+  }
+
+  // 1. Mount Top Slim Marathon Bar
+  function mountMarathonBar() {
+    if (document.getElementById('v141-marathon-bar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'v141-marathon-bar';
+    const pctAll = 63.4;
+    const pctToday = 0.0;
+    const assets = window.__ORIG_ASSETS__ || {};
+    const charSrc = assets.charStanding || '';
+    bar.innerHTML = `
+      <div class="v141-mwrap">
+        <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
+          <div class="v141-mrow">
+            <span class="v141-mlbl">전체 마라톤(1/15까지) <strong>${pctAll.toFixed(1)}%</strong></span>
+            <div class="v141-mtrack">
+              <div class="v141-mfill" style="width:${pctAll}%;"></div>
+              ${charSrc ? `<img class="v141-runner" id="v141-runner-img" src="${charSrc}" alt="" style="left:${pctAll}%;">` : `<span class="v141-runner" style="left:${pctAll}%;font-size:13px;">🏃</span>`}
+            </div>
+          </div>
+          <div class="v141-mrow">
+            <span class="v141-mlbl">오늘 마라톤(1/15까지) <strong class="today-zero">${pctToday.toFixed(1)}%</strong></span>
+            <div class="v141-mtrack"><div class="v141-mfill today" style="width:${Math.max(0.5, pctToday)}%;"></div></div>
+          </div>
+        </div>
+        <div class="v141-msum">남은 <strong>152시간 59분</strong> · 하루 평균 <strong>10시간 12분</strong></div>
+      </div>
+    `;
+    document.body.appendChild(bar);
+    // Re-sync character WebP once __ORIG_ASSETS__ finishes loading
+    setTimeout(() => {
+      const a = window.__ORIG_ASSETS__ || {};
+      const img = document.getElementById('v141-runner-img');
+      if (img && a.charStanding) img.src = a.charStanding;
+    }, 1000);
+  }
+
+  // 2. Enhance 오늘 Bento (효짱 소식 + coral CTA + 5-block Timeblock goals)
+  function upgradeTodayBento() {
+    const view = document.getElementById('v14-today-view');
+    if (!view || view.dataset.v141Done === '1') return;
+    const bento = view.querySelector('.v14-bento');
+    if (!bento) return;
+    const miniroom = bento.querySelector('.v14-miniroom');
+    const focus = bento.querySelector('.v14-focus');
+    if (!miniroom || !focus) return;
+    view.dataset.v141Done = '1';
+
+    // Wrap left miniroom + 효짱 소식 card
+    const leftCol = document.createElement('div');
+    leftCol.className = 'v141-left-col';
+    bento.insertBefore(leftCol, miniroom);
+    leftCol.appendChild(miniroom);
+
+    const news = document.createElement('div');
+    news.className = 'v141-news-card';
+    const av = (window.__ORIG_ASSETS__ && window.__ORIG_ASSETS__.charStanding) || '';
+    news.innerHTML = `
+      <img class="v141-news-av" id="v141-news-av" src="${av}" alt="효짱">
+      <div class="v141-news-body">
+        <div class="v141-news-head">
+          <span class="v141-news-name">효짱</span>
+          <span class="v141-news-pill">소식</span>
+        </div>
+        <p class="v141-news-txt" id="v141-news-txt">${NEWS_ITEMS[0]}</p>
+      </div>
+      <button type="button" class="v141-news-next" id="v141-news-next">1/${NEWS_ITEMS.length} ›</button>
+    `;
+    leftCol.appendChild(news);
+    news.querySelector('#v141-news-next').onclick = () => {
+      newsIdx = (newsIdx + 1) % NEWS_ITEMS.length;
+      document.getElementById('v141-news-txt').textContent = NEWS_ITEMS[newsIdx];
+      document.getElementById('v141-news-next').textContent = `${newsIdx + 1}/${NEWS_ITEMS.length} ›`;
+    };
+
+    // Upgrade Hero button to coral-red "▶ 딱 2분만 켜기 → 집중모드" + quiet buttons
+    const startBtn = focus.querySelector('#v14-hero-start');
+    if (startBtn) {
+      startBtn.classList.add('v141-coral-cta');
+      startBtn.textContent = '▶ 딱 2분만 켜기 → 집중모드';
+    }
+    const actions = focus.querySelector('.v14-hero-actions');
+    if (actions && !actions.querySelector('#v141-done-btn')) {
+      const doneBtn = document.createElement('button');
+      doneBtn.id = 'v141-done-btn'; doneBtn.type = 'button'; doneBtn.className = 'v14-btn-quiet';
+      doneBtn.textContent = '✓ 끝냈어';
+      doneBtn.onclick = () => {
+        const sub = document.getElementById('v14-hero-sub');
+        if (sub) sub.textContent = '완료 체크! 다음 추천으로 넘어갔어요.';
+        const nextBtn = document.getElementById('v14-hero-next');
+        if (nextBtn) nextBtn.click();
+      };
+      const survBtn = document.createElement('button');
+      survBtn.type = 'button'; survBtn.className = 'v14-btn-quiet';
+      survBtn.textContent = '최소 생존 3개';
+      survBtn.onclick = () => {
+        const cond = view.querySelector('.v14-cond-chip[data-cond="최소유지"]');
+        if (cond) cond.click();
+      };
+      if (startBtn && startBtn.nextSibling) actions.insertBefore(doneBtn, startBtn.nextSibling);
+      else actions.appendChild(doneBtn);
+      actions.appendChild(survBtn);
+    }
+
+    // Wrap right focus card + 5-block Timeblock goals
+    const rightCol = document.createElement('div');
+    rightCol.className = 'v14-right-col';
+    bento.appendChild(rightCol);
+    rightCol.appendChild(focus);
+
+    const curKey = currentBlockKey();
+    const bWrap = document.createElement('div');
+    bWrap.className = 'v141-blocks-wrap';
+    bWrap.innerHTML = BLOCKS.map(bl => {
+      const isCur = bl.key === curKey;
+      const meta = bl.items.length
+        ? `${bl.items.length}개 중 0개 완료 · 남은 ${bl.items.length}개`
+        : '이 구간 목표 없음';
+      return `<div class="v141-block ${isCur ? 'current' : 'collapsed'}" data-bl="${bl.key}">
+        <button type="button" class="v141-block-head" onclick="this.parentElement.classList.toggle('collapsed')">
+          <div class="v141-block-title">
+            ${isCur ? `<span class="v141-block-now">지금 시간대!</span>` : ''}
+            <span>${bl.label}</span>
+            <span class="v141-block-time">${bl.range}</span>
+          </div>
+          <span class="v141-block-meta">${meta} ${isCur ? '▴' : '▾'}</span>
+        </button>
+        <div class="v141-block-body">
+          ${bl.items.length ? bl.items.map(it => `
+            <div class="v141-task-row ${it.hero ? 'hero-match' : ''}">
+              <div class="v141-task-main">
+                <div class="v141-task-title">${it.title}</div>
+                <div class="v141-task-sub">${it.sub}</div>
+              </div>
+              <div class="v141-task-right">
+                ${it.late ? `<span class="v141-late-badge">${it.late}</span>` : ''}
+                ${it.action === 'morning'
+                  ? `<button type="button" class="v141-act-btn" onclick="window.__v133GoTab && window.__v133GoTab('morning')">${it.act}</button>`
+                  : `<button type="button" class="v141-act-lbl" onclick="document.getElementById('v14-hero-start')?.click()">${it.act}</button>`}
+              </div>
+            </div>`).join('') : `<div style="padding:6px 4px;font-size:11.5px;color:#67838c;">편하게 쉬는 구간이에요.</div>`}
+        </div>
+      </div>`;
+    }).join('');
+    rightCol.appendChild(bWrap);
+
+    setTimeout(() => {
+      const a = window.__ORIG_ASSETS__ || {};
+      const avEl = document.getElementById('v141-news-av');
+      if (avEl && a.charStanding) avEl.src = a.charStanding;
+    }, 900);
+  }
+
+  // 3. Subtitle <-> Cream Lecture Note postMessage sync
+  function mapSubtitleToArticle(text) {
+    if (!text) return null;
+    if (/341조의\s*3|질취|질권/.test(text)) return 'sec-341-3';
+    if (/341조의\s*4|보유.*처분 전제/.test(text)) return 'sec-341-4';
+    if (/342조|자기주식\s*처분/.test(text)) return 'sec-342';
+    if (/341조의\s*2|특정목적|합·영·실·단·청|합병|영업 전부|단주|주식매수청구권/.test(text)) return 'sec-341-2';
+    if (/341조|배당가능이익|자기주식/.test(text)) return 'sec-341';
+    if (/부록|앞글자/.test(text)) return 'sec-appendix';
+    return null;
+  }
+  function hookSubtitleSync() {
+    const audio = document.getElementById('v14-bgm-audio');
+    if (!audio || audio.dataset.v141Hooked === '1') return;
+    audio.dataset.v141Hooked = '1';
+    let lastSent = '';
+    audio.addEventListener('timeupdate', () => {
+      const txt = document.getElementById('v14-sub-text')?.textContent || '';
+      const targetId = mapSubtitleToArticle(txt);
+      if (!targetId || targetId === lastSent) return;
+      const ifr = document.querySelector('#v131-mr-overlay iframe.v14-cream-frame');
+      if (ifr && ifr.contentWindow) {
+        lastSent = targetId;
+        ifr.contentWindow.postMessage({ type: 'v14-sync-article', targetId }, '*');
+      }
+    });
+  }
+
+  // 4. Inject 포도알(기록) 7-day bar chart + summary 3 cards (12.56.42)
+  function injectRecordEnhancement() {
+    const root = document.getElementById('v9-modal-root') || document.getElementById('v125-modal-root');
+    if (!root || getComputedStyle(root).display === 'none') return;
+    const isRecord = (root.textContent || '').includes('포도알') || (root.textContent || '').includes('스티커');
+    if (!isRecord || root.querySelector('#v141-record-panel')) return;
+    const host = root.querySelector('.v9-body, .v125-body') || root;
+    const days = [
+      { d: '12/26 (토)', min: 185, target: 645 },
+      { d: '12/27 (일)', min: 105, target: 480 },
+      { d: '12/28 (월)', min: 263, target: 575 },
+      { d: '12/29 (화)', min: 126, target: 625 },
+      { d: '12/30 (수)', min: 70,  target: 575 },
+      { d: '12/31 (목)', min: 32,  target: 540 },
+      { d: '1/1 (금)',   min: 3,   target: 625, today: true },
+    ];
+    const fmtH = (m) => m >= 60 ? `${Math.floor(m/60)}시간 ${m%60}분` : `${m}분`;
+    const panel = document.createElement('div');
+    panel.id = 'v141-record-panel';
+    panel.innerHTML = `
+      <div class="v141-sum3">
+        <div class="v141-sum-card"><div class="v141-sum-lbl">오늘</div><div class="v141-sum-val">3분</div></div>
+        <div class="v141-sum-card"><div class="v141-sum-lbl">이번 주</div><div class="v141-sum-val">8시간 14분</div></div>
+        <div class="v141-sum-card"><div class="v141-sum-lbl">누적</div><div class="v141-sum-val">43시간 50분</div></div>
+      </div>
+      <div class="v141-sum-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:#edf6f7;">딴짓 시간 <span style="font-weight:400;color:#93aeb6;font-size:11px;">· 경과에서 실제 공부 분 뺀 값</span></span>
+        <span style="font-size:12px;color:#fbbf24;font-weight:700;">오늘 0분 · 누적 3시간 9분</span>
+      </div>
+      <div class="v141-chart-card">
+        <div style="font-size:12px;font-weight:700;color:#edf6f7;">최근 7일 <span style="font-weight:400;color:#93aeb6;font-size:11px;">· 막대는 공부 시간, 점선 = 최소 보장 기준선</span></div>
+        <div class="v141-bars">
+          ${days.map(x => {
+            const hPct = Math.min(92, Math.max(4, Math.round((x.min / 660) * 100)));
+            const dashTop = Math.max(6, Math.round((1 - x.target / 660) * 100));
+            return `<div class="v141-bar-col">
+              <div class="v141-bar-top">${fmtH(x.min)}</div>
+              <div class="v141-bar-box ${x.today ? 'today' : ''}">
+                <div class="v141-bar-dash" style="top:${dashTop}%;"></div>
+                <div class="v141-bar-fill" style="height:${hPct}%;"></div>
+              </div>
+              <div class="v141-bar-day">${x.d}</div>
+              <div class="v141-bar-min">최소 ${fmtH(x.target)}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+    host.prepend(panel);
+  }
+
+  // 5. Inject 설정 theme toggle + wide miniroom showcase (12.57.04)
+  function injectSettingsEnhancement() {
+    const ov = document.getElementById('v133-settings-overlay');
+    if (!ov || getComputedStyle(ov).display === 'none') return;
+    if (ov.querySelector('#v141-settings-extra')) return;
+    const body = ov.querySelector('.v133-set-body') || ov;
+    const a = window.__ORIG_ASSETS__ || {};
+    const extra = document.createElement('div');
+    extra.id = 'v141-settings-extra';
+    extra.innerHTML = `
+      <div class="v141-theme-bar">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:#edf6f7;">화면 모드 &amp; 옷장</div>
+          <div style="font-size:11.5px;color:#93aeb6;">화면 테마와 바닐라 미니룸 배경을 바꿀 수 있어요.</div>
+        </div>
+        <div class="v141-theme-pills">
+          <button type="button" class="v141-tbtn" data-v141-t="light" title="라이트">☀</button>
+          <button type="button" class="v141-tbtn active" data-v141-t="dark" title="다크">🌙</button>
+          <button type="button" class="v141-tbtn" data-v141-t="auto" title="시스템">🖥</button>
+        </div>
+      </div>
+      <div class="v141-wide-room">
+        <img class="bg" src="${a.bgNightLibrary || a.bgBookroom || ''}" alt="바닐라 미니룸 쇼케이스">
+        <img class="ch" src="${a.charStanding || ''}" alt="바닐라 캐릭터">
+      </div>
+    `;
+    extra.querySelectorAll('.v141-tbtn').forEach(b => {
+      b.onclick = () => {
+        extra.querySelectorAll('.v141-tbtn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.documentElement.setAttribute('data-theme', b.dataset.v141T === 'light' ? 'light' : 'dark');
+      };
+    });
+    body.prepend(extra);
+  }
+
+  function boot() {
+    mountMarathonBar();
+    setTimeout(() => { upgradeTodayBento(); hookSubtitleSync(); }, 350);
+    setTimeout(() => { upgradeTodayBento(); hookSubtitleSync(); }, 950);
+    setInterval(() => {
+      injectRecordEnhancement();
+      injectSettingsEnhancement();
+      hookSubtitleSync();
+    }, 650);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- _V141_UPGRADE_END -->
+<!-- _V141_NAV_POLISH_START -->
+<style id="v141-nav-polish-style">
+  /* Remove 아침루틴 tab from top capsule bar -> ONLY 4 tabs: 오늘 · 회독표 · 포도알(기록) · 설정 */
+  #v133-topbar .v133-tab[data-tab="morning"] { display: none !important; }
+
+  /* Full-width 12-step 아침루틴 Workspace Overlay (13.00.33.jpg) */
+  #v141-mr-shell {
+    position: fixed; inset: 0; z-index: 96500;
+    background: #0b181c; color: #edf6f7;
+    display: none; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  }
+  #v141-mr-shell.open { display: flex !important; }
+  body.hj-active > #v141-mr-shell.open { display: flex !important; }
+
+  .v141-mr-top {
+    padding: 8px 14px; background: #102026;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .v141-mr-top-l, .v141-mr-top-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v141-mr-btn {
+    background: #17313b; color: #edf6f7; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .v141-mr-btn:hover { background: #1e3e4a; }
+  .v141-mr-btn.home { background: #123b37; color: #5eead4; border-color: rgba(45,212,191,0.38); }
+  .v141-mr-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(45,212,191,0.12); color: #5eead4; border: 1px solid rgba(45,212,191,0.3);
+    white-space: nowrap;
+  }
+  .v141-mr-chips {
+    padding: 7px 14px; background: #0d1d23;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  #v141-mr-shell.top-folded .v141-mr-chips { display: none !important; }
+  .v141-step-chip {
+    background: #132830; color: #93aeb6; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+  }
+  .v141-step-chip.active { background: #164e4a; color: #5eead4; border-color: #2dd4bf; }
+  .v141-step-chip.done { color: #6ee7b7; border-color: rgba(110,231,183,0.35); }
+  .v141-mr-hint {
+    text-align: center; font-size: 10.5px; color: #67838c;
+    padding: 4px 10px; background: #0b181c;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .v141-mr-main {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px 118px;
+  }
+  .v141-mr-iframe {
+    width: 100%; height: 100%; min-height: calc(100vh - 250px);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; background: #fdfbf5;
+  }
+  .v141-mr-cream-panel {
+    max-width: 1060px; margin: 0 auto;
+    background: #fdfbf5; color: #1e242c; border-radius: 14px;
+    border: 1px solid rgba(168,152,122,0.38); padding: 18px 20px;
+  }
+  .v141-mr-cream-panel h2 { font-size: 17px; color: #1f4f9c; margin-bottom: 12px; }
+  .v141-mr-qa-item {
+    background: #fffdf8; border: 1px solid rgba(168,152,122,0.28);
+    border-radius: 10px; padding: 11px 13px; margin-bottom: 9px;
+  }
+  .v141-mr-qa-q { font-size: 13px; font-weight: 700; color: #1e242c; }
+  .v141-mr-qa-a { font-size: 12.5px; color: #1f4f9c; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+  .v141-seek-btn {
+    background: rgba(255,255,255,0.05); color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 999px;
+    padding: 4px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .v141-seek-btn:hover { color: #fff; border-color: #2dd4bf; }
+  @media (max-width: 780px) {
+    .v141-mr-top { padding: 6px 10px; gap: 5px; }
+    .v141-mr-btn { padding: 4px 8px; font-size: 10.5px; }
+    .v141-mr-main { padding: 6px 8px 132px; }
+  }
+</style>
+
+<script id="v141-nav-polish-js">
+(function() {
+  const STEPS = [
+    { id: 'sb_pod',   subj: 'sangbeop',  type: 'note',  label: '상법 팟캐',       trackIdx: 0 },
+    { id: 'sb_blk',   subj: 'sangbeop',  type: 'blank', label: '상법 백지',       trackIdx: 0 },
+    { id: 'sb2_pod',  subj: 'sangbeop2', type: 'ox',    label: '기업법2 팟캐·OX', trackIdx: 1 },
+    { id: 'sb2_blk',  subj: 'sangbeop2', type: 'blank', label: '기업법2 백지',    trackIdx: 1 },
+    { id: 'rv_pod',   subj: 'review',    type: 'note',  label: '망각곡선 팟캐',   trackIdx: 4 },
+    { id: 'rv_blk',   subj: 'review',    type: 'blank', label: '망각곡선 백지',   trackIdx: 4 },
+    { id: 'rv_ox',    subj: 'review',    type: 'ox',    label: '망각곡선 OX',     trackIdx: 4 },
+    { id: 'tx_read',  subj: 'tax',       type: 'note',  label: '세법 읽기',       trackIdx: 2 },
+    { id: 'tx_ox',    subj: 'tax',       type: 'ox',    label: '세법 OX',         trackIdx: 2 },
+    { id: 'tx_blk',   subj: 'tax',       type: 'blank', label: '세법 백지',       trackIdx: 2 },
+    { id: 'bs_pod',   subj: 'business',  type: 'ox',    label: '경영학 팟캐·OX',  trackIdx: 3 },
+    { id: 'bs_blk',   subj: 'business',  type: 'blank', label: '경영학 백지',     trackIdx: 3 },
+  ];
+
+  let curStepIdx = 0;
+  let mrElapsedMin = 0;
+  let mrTimer = null;
+  function getDoneMap() {
+    try { return JSON.parse(localStorage.getItem('v141_mr_steps_done') || '{}'); } catch (e) { return {}; }
+  }
+  function setDoneMap(m) {
+    try { localStorage.setItem('v141_mr_steps_done', JSON.stringify(m)); } catch (e) {}
+  }
+
+  function cleanHtmlText(str) {
+    return String(str == null ? '' : str)
+      .replace(/&lt;sup&gt;(.*?)&lt;\/sup&gt;/gi, '<sup>$1</sup>')
+      .replace(/`([^`]+)`/g, '<code style="background:#eef2f6;padding:1px 4px;border-radius:4px;font-size:0.9em;">$1</code>');
+  }
+
+  function renderStepBody(shell) {
+    const main = shell.querySelector('#v141-mr-main');
+    const st = STEPS[curStepIdx] || STEPS[0];
+    const doneMap = getDoneMap();
+    const remain = STEPS.filter(x => !doneMap[x.id]).length;
+    const remMin = Math.max(0, remain * 2 + 3);
+    const pill = shell.querySelector('#v141-mr-rem-pill');
+    if (pill) pill.textContent = `아침 남은 ${remMin}분 · 남은 ${remain}단계`;
+    const minEl = shell.querySelector('#v141-mr-min-txt');
+    if (minEl) minEl.textContent = `루틴 ${mrElapsedMin}분째`;
+
+    const chips = shell.querySelector('#v141-mr-chips');
+    if (chips) {
+      chips.innerHTML = STEPS.map((x, i) => {
+        const d = !!doneMap[x.id];
+        return `<button type="button" class="v141-step-chip ${i === curStepIdx ? 'active' : ''} ${d ? 'done' : ''}" data-step="${i}">${x.label} ${d ? '✓ 완료' : '○ 미완료'}</button>`;
+      }).join('');
+    }
+
+    // Sync bottom dock track to step subject
+    const sel = document.getElementById('v14-track-sel');
+    if (sel && sel.value !== String(st.trackIdx)) {
+      sel.value = String(st.trackIdx);
+      sel.dispatchEvent(new Event('change'));
+    }
+
+    const mr = window.__MR_LATEST__ || {};
+    if (st.type === 'note' && st.subj === 'sangbeop') {
+      main.innerHTML = `<iframe class="v141-mr-iframe v14-cream-frame" src="./data/sangbeop_lecture_note_20261231.html" title="상법 크림 2단 펼침 조문노트"></iframe>`;
+    } else if (st.type === 'blank') {
+      const list = (Array.isArray(mr.blanks) ? mr.blanks : []).filter(b => b.subject === st.subj);
+      main.innerHTML = `<div class="v141-mr-cream-panel">
+        <h2>${st.label} (${list.length}문항) — 클릭해서 정답 확인</h2>
+        ${list.length ? list.map((b, idx) => `
+          <details class="v141-mr-qa-item">
+            <summary class="v141-mr-qa-q" style="cursor:pointer;">${idx + 1}. ${cleanHtmlText(b.question || b.prompt || b.title || '')}</summary>
+            <div class="v141-mr-qa-a">${cleanHtmlText(b.answer || b.key || '')}</div>
+          </details>`).join('') : '<p style="font-size:13px;color:#5a6472;">문항을 불러오는 중입니다.</p>'}
+      </div>`;
+    } else if (st.type === 'ox') {
+      const list = (Array.isArray(mr.ox) ? mr.ox : []).filter(q => q.subject === st.subj).slice(0, 10);
+      main.innerHTML = `<div class="v141-mr-cream-panel">
+        <h2>${st.label} (최대 10문항) — 클릭해서 O/X 해설 보기</h2>
+        ${list.length ? list.map((q, idx) => `
+          <details class="v141-mr-qa-item">
+            <summary class="v141-mr-qa-q" style="cursor:pointer;">${idx + 1}. ${cleanHtmlText(q.question || q.stmt || q.text || '')}</summary>
+            <div class="v141-mr-qa-a"><strong>정답: ${q.answer || ''}</strong> — ${cleanHtmlText(q.explanation || q.reason || '')}</div>
+          </details>`).join('') : '<p style="font-size:13px;color:#5a6472;">OX 문항을 불러오는 중입니다.</p>'}
+      </div>`;
+    } else {
+      const md = mr.noteMd || '';
+      const secs = md.split(/\n(?=##\s+)/).filter(Boolean);
+      main.innerHTML = `<div class="v141-mr-cream-panel">
+        <h2>${st.label} 핵심 정리</h2>
+        ${secs.slice(0, 6).map((sec, idx) => {
+          const lines = sec.trim().split('\n');
+          const title = lines[0].replace(/^#+\s*/, '');
+          const body = cleanHtmlText(lines.slice(1).join('<br>'));
+          return `<details class="v141-mr-qa-item" ${idx < 2 ? 'open' : ''}><summary class="v141-mr-qa-q" style="cursor:pointer;color:#1f4f9c;">${title}</summary><div class="v141-mr-qa-a" style="color:#1e242c;">${body}</div></details>`;
+        }).join('')}
+      </div>`;
+    }
+  }
+
+  function openMorningShell() {
+    let shell = document.getElementById('v141-mr-shell');
+    if (!shell) {
+      shell = document.createElement('section');
+      shell.id = 'v141-mr-shell';
+      shell.innerHTML = `
+        <div class="v141-mr-top">
+          <div class="v141-mr-top-l">
+            <button type="button" class="v141-mr-btn home" id="v141-mr-home">← 오늘 할 일로</button>
+            <button type="button" class="v141-mr-btn" id="v141-mr-prev">← 이전 단계</button>
+            <button type="button" class="v141-mr-btn" id="v141-mr-skip">건너뛰기(완료 아님) →</button>
+            <button type="button" class="v141-mr-btn" id="v141-mr-fold">상단 접기 ▴</button>
+            <span id="v141-mr-min-txt" style="font-size:11px;color:#93aeb6;">루틴 0분째</span>
+            <span class="v141-mr-pill" id="v141-mr-rem-pill">아침 남은 27분 · 남은 12단계</span>
+          </div>
+          <div class="v141-mr-top-r">
+            <button type="button" class="v141-mr-btn" id="v141-mr-done-cur" style="background:#1c5c4f;color:#aef5da;">✓ 현재 단계 완료</button>
+            <button type="button" class="v141-mr-btn" id="v141-mr-reload">자료 다시 불러오기</button>
+          </div>
+        </div>
+        <div class="v141-mr-chips" id="v141-mr-chips"></div>
+        <div class="v141-mr-hint">폰은 방해금지 켜고 손 닿지 않는 곳에 · 물 한 잔 · 책상엔 교재만</div>
+        <div class="v141-mr-main" id="v141-mr-main"></div>
+      `;
+      document.body.appendChild(shell);
+
+      shell.querySelector('#v141-mr-home').onclick = () => {
+        shell.classList.remove('open');
+        const tv = document.getElementById('v14-today-view');
+        if (tv) tv.hidden = false;
+        document.body.classList.add('hj-active');
+      };
+      shell.querySelector('#v141-mr-prev').onclick = () => {
+        curStepIdx = Math.max(0, curStepIdx - 1);
+        renderStepBody(shell);
+      };
+      shell.querySelector('#v141-mr-skip').onclick = () => {
+        curStepIdx = (curStepIdx + 1) % STEPS.length;
+        renderStepBody(shell);
+      };
+      shell.querySelector('#v141-mr-done-cur').onclick = () => {
+        const m = getDoneMap();
+        m[STEPS[curStepIdx].id] = true;
+        setDoneMap(m);
+        curStepIdx = Math.min(STEPS.length - 1, curStepIdx + 1);
+        renderStepBody(shell);
+      };
+      shell.querySelector('#v141-mr-fold').onclick = (e) => {
+        const f = shell.classList.toggle('top-folded');
+        e.target.textContent = f ? '상단 펼치기 ▾' : '상단 접기 ▴';
+      };
+      shell.querySelector('#v141-mr-reload').onclick = () => {
+        if (window.__v134LoadMorning) window.__v134LoadMorning(true);
+        renderStepBody(shell);
+      };
+      shell.querySelector('#v141-mr-chips').onclick = (e) => {
+        const b = e.target.closest('.v141-step-chip[data-step]');
+        if (!b) return;
+        curStepIdx = Number(b.dataset.step || 0);
+        renderStepBody(shell);
+      };
+    }
+
+    const tv = document.getElementById('v14-today-view');
+    if (tv) tv.hidden = true;
+    shell.classList.add('open');
+    renderStepBody(shell);
+    if (!mrTimer) {
+      mrTimer = setInterval(() => {
+        mrElapsedMin++;
+        const minEl = document.getElementById('v141-mr-min-txt');
+        if (minEl) minEl.textContent = `루틴 ${mrElapsedMin}분째`;
+      }, 60000);
+    }
+  }
+
+  window.__v141OpenMorning = openMorningShell;
+
+  // Override __v133GoTab('morning') so clicking 이어서 하기 → always opens full-width 12-step morning shell
+  const origGoTab = window.__v133GoTab;
+  window.__v133GoTab = (tab) => {
+    if (tab === 'morning') { openMorningShell(); return; }
+    const sh = document.getElementById('v141-mr-shell');
+    if (sh) sh.classList.remove('open');
+    if (origGoTab) origGoTab(tab);
+  };
+
+  // Add -15초 and +15초 buttons to bottom dock bar (13.00.33.jpg)
+  function addSeek15Buttons() {
+    const bar = document.querySelector('#v14-dock .v14-bgm-bar');
+    const playBtn = document.getElementById('v14-play-btn');
+    const audio = document.getElementById('v14-bgm-audio');
+    if (!bar || !playBtn || !audio || bar.querySelector('#v141-back15')) return;
+    const b15 = document.createElement('button');
+    b15.id = 'v141-back15'; b15.type = 'button'; b15.className = 'v141-seek-btn';
+    b15.textContent = '-15초';
+    b15.onclick = () => { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15); };
+    const f15 = document.createElement('button');
+    f15.id = 'v141-fwd15'; f15.type = 'button'; f15.className = 'v141-seek-btn';
+    f15.textContent = '+15초';
+    f15.onclick = () => { audio.currentTime = Math.min(audio.duration || 9999, (audio.currentTime || 0) + 15); };
+    bar.insertBefore(b15, playBtn);
+    playBtn.parentNode.insertBefore(f15, playBtn.nextSibling);
+  }
+
+  function boot() {
+    addSeek15Buttons();
+    setTimeout(addSeek15Buttons, 700);
+    // Remove 아침루틴 top tab text cleanly if recreated
+    const mTab = document.querySelector('#v133-topbar .v133-tab[data-tab="morning"]');
+    if (mTab) mTab.style.display = 'none';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- _V141_NAV_POLISH_END -->
+
+<!-- _V141_FOCUS_START -->
+<style id="v141-focus-style">
+  #v141-focus-overlay {
+    position: fixed; inset: 0; z-index: 98500;
+    background: #091318; color: #edf6f7;
+    display: none; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  }
+  #v141-focus-overlay.open { display: block !important; }
+  body.hj-active > #v141-focus-overlay.open { display: block !important; }
+
+  #v141-focus-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; filter: brightness(0.86);
+    transition: opacity 0.25s ease;
+  }
+  .v141-focus-shade {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 55%, rgba(10,20,25,0.06) 0%, rgba(7,14,19,0.52) 100%);
+    pointer-events: none;
+  }
+  .v141-focus-top {
+    position: relative; z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px 18px;
+  }
+  .v141-fglass {
+    background: rgba(11, 24, 29, 0.76); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 6px 14px; font-size: 12px; font-weight: 700; color: #edf6f7;
+  }
+  .v141-fbtn {
+    background: rgba(11, 24, 29, 0.76); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 6px 12px; font-size: 11.5px; font-weight: 700; color: #edf6f7;
+    cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .v141-fbtn:hover { background: rgba(20, 44, 52, 0.92); }
+  .v141-fbtn.active { background: rgba(110, 231, 183, 0.2); border-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; }
+  .v141-fbtn.is-locked { opacity: 0.48; cursor: not-allowed; border-style: dashed; }
+  .v141-fbtn.exit { border-color: rgba(244,114,182,0.45); color: #fecdd3; }
+
+  .v141-focus-card {
+    position: relative; z-index: 4; margin: 14px 0 0 18px;
+    width: min(330px, calc(100vw - 36px));
+    background: rgba(11, 24, 29, 0.78); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 20px;
+    padding: 18px 20px; box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+  }
+  .v141-fc-title { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.35; margin: 4px 0 10px; word-break: keep-all; }
+  .v141-fc-timer-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .v141-fc-state { font-size: 11.5px; color: #cbd5e1; font-weight: 600; }
+  .v141-fc-digits { font-size: 38px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .v141-fc-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin: 10px 0 14px; }
+  .v141-fc-fill { height: 100%; background: linear-gradient(90deg, #2dd4bf, #6ee7b7); border-radius: 999px; }
+  .v141-fc-btns { display: flex; gap: 8px; }
+  .v141-fc-primary {
+    flex: 1; background: #6ee7b7; color: #052e27; border: none; border-radius: 999px;
+    padding: 10px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .v141-fc-sub {
+    flex: 1; background: rgba(255,255,255,0.08); color: #edf6f7;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+    padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .v141-fc-other {
+    margin-top: 9px; width: 100%; background: transparent;
+    border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1;
+    border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+
+  .v141-focus-char-wrap {
+    position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .v141-focus-bubble {
+    background: rgba(11, 24, 29, 0.88); color: #edf6f7;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+    padding: 6px 16px; font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+  }
+  #v141-focus-char {
+    height: min(36vh, 270px); width: auto;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+    animation: v141Float 3.6s ease-in-out infinite;
+  }
+  #v141-focus-overlay.no-motion #v141-focus-char { animation: none !important; }
+  @keyframes v141Float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .v141-focus-marathon {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    z-index: 3; width: min(680px, calc(100vw - 24px));
+    background: rgba(11, 24, 29, 0.78); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 14px;
+    padding: 8px 14px; font-size: 11px; color: #cbd5e1;
+  }
+  .v141-fm-row { display: flex; align-items: center; gap: 10px; margin: 3px 0; }
+  .v141-fm-track { position: relative; flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+  .v141-fm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #6ee7b7); }
+  .v141-fm-fill.today { background: #fbbf24; }
+  .v141-fm-runner { position: absolute; top: -14px; width: 18px; height: 18px; transform: translateX(-50%); object-fit: contain; }
+
+  /* v14.2 Right-side Glassmorphism Drawers */
+  .v142-drawer {
+    position: fixed; right: 18px; top: 64px; bottom: 24px; z-index: 98600;
+    width: min(360px, calc(100vw - 36px));
+    display: none; flex-direction: column; gap: 12px;
+    background: rgba(10, 22, 27, 0.88); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 18px;
+    padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    overflow-y: auto;
+  }
+  .v142-drawer.open { display: flex; }
+  .v142-dr-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .v142-dr-title { font-size: 13px; font-weight: 800; color: #f8fafc; word-break: keep-all; }
+  .v142-dr-sub { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
+  .v142-dr-close {
+    background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1;
+    border-radius: 999px; padding: 2px 9px; font-size: 11px; cursor: pointer;
+  }
+  .v142-textarea {
+    width: 100%; box-sizing: border-box;
+    background: rgba(13, 28, 34, 0.9); color: #edf6f7;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; line-height: 1.5; resize: vertical;
+    font-family: inherit;
+  }
+  .v142-textarea:focus { outline: none; border-color: rgba(110, 231, 183, 0.5); }
+  .v142-memo-main { min-height: 220px; flex: 1; }
+  .v142-sec-label { font-size: 12px; font-weight: 800; color: #e2e8f0; margin-top: 4px; }
+  .v142-prev-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 9px 11px; margin-bottom: 6px;
+  }
+  .v142-prev-card summary {
+    cursor: pointer; list-style: none; font-size: 12px; font-weight: 700; color: #e2e8f0;
+  }
+  .v142-prev-card summary::-webkit-details-marker { display: none; }
+  .v142-prev-meta { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
+  .v142-prev-body { font-size: 11.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; white-space: pre-wrap; }
+
+  .v142-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .v142-chip {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+    color: #e2e8f0; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer;
+  }
+  .v142-chip.active { background: rgba(110, 231, 183, 0.22); border-color: #6ee7b7; color: #a7f3d0; }
+  .v142-btn-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .v142-save-btn {
+    background: #6ee7b7; color: #052e27; border: none; border-radius: 999px;
+    padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .v142-count { font-size: 11px; color: #94a3b8; }
+  .v142-mini-list { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; max-height: 110px; overflow-y: auto; }
+  .v142-mini-item {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 9px; padding: 6px 9px; font-size: 11px; color: #cbd5e1; line-height: 1.4;
+  }
+
+  .v142-bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .v142-bg-item {
+    position: relative; border-radius: 12px; overflow: hidden; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.12); background: #0d1c22; padding: 0;
+    text-align: left;
+  }
+  .v142-bg-item.active { border-color: #6ee7b7; box-shadow: 0 0 0 2px rgba(110,231,183,0.25); }
+  .v142-bg-item img { width: 100%; height: 78px; object-fit: cover; display: block; }
+  .v142-bg-label {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 8px; font-size: 11px; font-weight: 700; color: #e2e8f0;
+    background: rgba(8, 18, 23, 0.92);
+  }
+  .v142-bg-badge {
+    font-size: 9.5px; font-weight: 800; color: #052e27; background: #6ee7b7;
+    border-radius: 999px; padding: 1px 6px;
+  }
+
+  #v142-focus-toast {
+    position: fixed; left: 50%; top: 64px; transform: translateX(-50%);
+    z-index: 98700; background: rgba(15, 32, 38, 0.94); color: #fef3c7;
+    border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 999px;
+    padding: 8px 18px; font-size: 12px; font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    display: none; pointer-events: none;
+  }
+  #v142-focus-toast.show { display: block; }
+
+  @media (max-width: 720px) {
+    .v142-drawer { left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 68vh; }
+    .v141-focus-card { margin: 8px 12px 0; width: calc(100vw - 24px); padding: 14px 16px; }
+    .v141-focus-char-wrap { bottom: 96px; }
+  }
+</style>
+
+<script id="v141-focus-js">
+(function() {
+  let fRunning = false;
+  let fElapsed = 0;
+  let fEstMin = 50;
+  let fInterval = null;
+  let activeBgKey = localStorage.getItem('v142_focus_bg_key') || 'bgNightLibrary';
+  let toastTimer = null;
+
+  const BG_CATALOG = [
+    ['bgNightLibrary', '밤 도서관'],
+    ['bgCottageLibrary', '코티지 도서관'],
+    ['bgPalaceHall', '궁전 홀'],
+    ['bgStarGarden', '별빛 정원'],
+    ['bgRoseGazebo', '장미 정자'],
+    ['bgHotelLibrary', '호텔 로비 도서관'],
+    ['bgBookroom', '책방 서재'],
+    ['bgStaircase', '계단 도서관'],
+    ['bgGarden', '정원'],
+    ['bgPalaceFountain', '궁전 분수'],
+    ['bgMosaicCurve', '모자이크 회랑']
+  ];
+
+  const DEFAULT_PREV_MEMOS = [
+    { title: '상법 강의 29강 제3편 회사법(제451조~)', meta: '상법 › 상법 강의 완강 · 12/28 (월)', body: '준비금 자본전입 결의요건과 신주발행 무효소송 제소기간(6개월) 헷갈리지 않기.' },
+    { title: '상법 강의 28강 [9회]제3편 회사법(제440조~)', meta: '상법 › 상법 강의 완강 · 12/28 (월)', body: '자본금 감소 채권자보호절차(1개월 이상 공고·최고), 주식병합 병행 시 예외 확인.' },
+    { title: '상법 강의 27강 제3편 회사법(제427조~)', meta: '상법 › 상법 강의 완강 · 12/16 (수)', body: '제428조 이사의 인수담보책임: 무과실·자본충실책임, 인수가액 미납입은 실권 처리.' }
+  ];
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('v142-focus-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function safeReadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : fallback;
+    } catch (_) { return fallback; }
+  }
+
+  function getCurrentTitle() {
+    return (document.getElementById('v141-fc-title')?.textContent || '상법 강의 30강 제3편 회사법').trim();
+  }
+
+  function memoKeyFor(title) {
+    return 'v142_memo_' + title.slice(0, 48);
+  }
+
+  function closeAllDrawers() {
+    document.querySelectorAll('#v141-focus-overlay .v142-drawer').forEach(d => d.classList.remove('open'));
+    ['v141-fb-memo', 'v141-fb-dump', 'v141-fb-bg'].forEach(id => {
+      document.getElementById(id)?.classList.remove('active');
+    });
+  }
+
+  function openDrawer(drawerId, btnId) {
+    const dr = document.getElementById(drawerId);
+    if (!dr) return;
+    const willOpen = !dr.classList.contains('open');
+    closeAllDrawers();
+    if (willOpen) {
+      dr.classList.add('open');
+      document.getElementById(btnId)?.classList.add('active');
+    }
+  }
+
+  function renderBgGrid() {
+    const grid = document.getElementById('v142-bg-grid');
+    if (!grid) return;
+    const a = window.__ORIG_ASSETS__ || {};
+    grid.innerHTML = '';
+    BG_CATALOG.forEach(([key, label]) => {
+      if (!a[key]) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v142-bg-item' + (activeBgKey === key ? ' active' : '');
+      btn.innerHTML = `
+        <img src="${a[key]}" alt="${label}">
+        <div class="v142-bg-label">
+          <span>${label}</span>
+          ${activeBgKey === key ? '<span class="v142-bg-badge">지금</span>' : ''}
+        </div>`;
+      btn.onclick = () => {
+        if (fRunning) {
+          showToast('타이머를 멈춘 뒤에 바꿀 수 있어요');
+          return;
+        }
+        activeBgKey = key;
+        localStorage.setItem('v142_focus_bg_key', key);
+        syncFocusUI();
+        renderBgGrid();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderPrevMemos() {
+    const title = getCurrentTitle();
+    const head = document.getElementById('v142-memo-title');
+    if (head) head.textContent = `메모 · ${title}`;
+    const ta = document.getElementById('v142-memo-ta');
+    if (ta) {
+      ta.value = localStorage.getItem(memoKeyFor(title)) || '';
+      ta.oninput = () => localStorage.setItem(memoKeyFor(title), ta.value);
+    }
+    const listEl = document.getElementById('v142-prev-memos');
+    const countEl = document.getElementById('v142-prev-memo-count');
+    if (!listEl || !countEl) return;
+    const saved = safeReadJSON('v142_memo_history', []);
+    const merged = [...saved, ...DEFAULT_PREV_MEMOS];
+    countEl.textContent = `같은 과목 전에 한 메모 ${merged.length}개`;
+    listEl.innerHTML = merged.map(m => `
+      <details class="v142-prev-card">
+        <summary>▸ ${m.title}</summary>
+        <div class="v142-prev-meta">${m.meta || ''}</div>
+        <div class="v142-prev-body">${m.body || ''}</div>
+      </details>
+    `).join('');
+  }
+
+  function renderDumpAndCoaching() {
+    const dumps = safeReadJSON('v142_thought_dumps', []);
+    const reqs = safeReadJSON('requests_inbox', []);
+    const dc = document.getElementById('v142-dump-count');
+    const rc = document.getElementById('v142-req-count');
+    if (dc) dc.textContent = `모아둔 생각 ${dumps.length}개`;
+    if (rc) rc.textContent = `최근 코칭 요청 ${reqs.length}개`;
+
+    const dl = document.getElementById('v142-dump-list');
+    if (dl) {
+      dl.innerHTML = dumps.slice(-5).reverse().map(d =>
+        `<div class="v142-mini-item">${typeof d === 'string' ? d : (d.text || '')}</div>`
+      ).join('');
+    }
+    const rl = document.getElementById('v142-req-list');
+    if (rl) {
+      rl.innerHTML = reqs.slice(-5).reverse().map(r =>
+        `<div class="v142-mini-item">${typeof r === 'string' ? r : (r.text || r.request || '')}</div>`
+      ).join('');
+    }
+  }
+
+  function syncFocusUI() {
+    const ov = document.getElementById('v141-focus-overlay');
+    if (!ov) return;
+    const a = window.__ORIG_ASSETS__ || {};
+    const bg = document.getElementById('v141-focus-bg');
+    const ch = document.getElementById('v141-focus-char');
+    const bubble = document.getElementById('v141-focus-bubble');
+    const st = document.getElementById('v141-fc-state');
+    const dig = document.getElementById('v141-fc-digits');
+    const fill = document.getElementById('v141-fc-fill');
+    const pbtn = document.getElementById('v141-fc-start');
+    const runner = document.getElementById('v141-fm-runner');
+    const bgBtn = document.getElementById('v141-fb-bg');
+
+    if (bg) bg.src = a[activeBgKey] || a.bgNightLibrary || a.bgBookroom || '';
+    if (ch) ch.src = (fRunning ? a.charFocus : a.charStanding) || a.charStanding || '';
+    if (runner && a.charStanding) runner.src = a.charStanding;
+    if (bubble) bubble.textContent = fRunning ? '집중 중이야!' : '잠깐 쉬는 중이야.';
+    if (st) st.textContent = fRunning ? '집중 중이에요' : '멈춰 있어요';
+    if (dig) dig.textContent = fmt(fElapsed);
+    if (fill) fill.style.width = `${Math.min(100, (fElapsed / (fEstMin * 60)) * 100)}%`;
+    if (pbtn) pbtn.textContent = fRunning ? '⏸ 일시정지' : '▶ 시작하기';
+
+    if (bgBtn) {
+      bgBtn.classList.toggle('is-locked', fRunning);
+      bgBtn.setAttribute('aria-disabled', fRunning ? 'true' : 'false');
+      bgBtn.title = fRunning ? '타이머를 멈춘 뒤에 배경을 바꿀 수 있어요' : '집중모드 배경 선택';
+    }
+    if (fRunning) {
+      const bgDr = document.getElementById('v142-drawer-bg');
+      if (bgDr && bgDr.classList.contains('open')) closeAllDrawers();
+    }
+
+    window.__hjTimerRunning = fRunning;
+    if (window.__v133SetFocusLock) window.__v133SetFocusLock(fRunning);
+  }
+
+  function toggleFocusTimer() {
+    if (fRunning) {
+      fRunning = false;
+      clearInterval(fInterval); fInterval = null;
+    } else {
+      fRunning = true;
+      fInterval = setInterval(() => { fElapsed++; syncFocusUI(); }, 1000);
+    }
+    syncFocusUI();
+  }
+
+  function openFocusMode() {
+    let ov = document.getElementById('v141-focus-overlay');
+    if (!ov) {
+      ov = document.createElement('section');
+      ov.id = 'v141-focus-overlay';
+      ov.innerHTML = `
+        <img id="v141-focus-bg" alt="집중모드 배경">
+        <div class="v141-focus-shade"></div>
+        <div id="v142-focus-toast" role="status" aria-live="polite"></div>
+
+        <div class="v141-focus-top">
+          <div class="v141-fglass" id="v141-focus-left">집중 모드 · 오늘 남은 할 일 8개</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="v141-fbtn" id="v141-fb-memo">메모</button>
+            <button type="button" class="v141-fbtn" id="v141-fb-dump">생각 덤프</button>
+            <button type="button" class="v141-fbtn" id="v141-fb-bg">배경</button>
+            <button type="button" class="v141-fbtn" id="v141-fb-motion">움직임 끄기</button>
+            <button type="button" class="v141-fbtn exit" id="v141-fb-exit">✕ 집중 모드 나가기</button>
+          </div>
+        </div>
+
+        <div class="v141-focus-card">
+          <div style="font-size:11px;color:#93aeb6;">지금 집중할 과제</div>
+          <div class="v141-fc-title" id="v141-fc-title">상법 강의 30강 제3편 회사법</div>
+          <div class="v141-fc-timer-row">
+            <span class="v141-fc-state" id="v141-fc-state">집중 중이에요</span>
+            <span class="v141-fc-digits" id="v141-fc-digits">00:00</span>
+          </div>
+          <div class="v141-fc-bar"><div class="v141-fc-fill" id="v141-fc-fill" style="width:0%;"></div></div>
+          <div class="v141-fc-btns">
+            <button type="button" class="v141-fc-primary" id="v141-fc-start">⏸ 일시정지</button>
+            <button type="button" class="v141-fc-sub" id="v141-fc-done">✓ 완료</button>
+          </div>
+          <button type="button" class="v141-fc-other" id="v141-fc-other">다른 할 일 고르기</button>
+        </div>
+
+        <div class="v141-focus-char-wrap">
+          <div class="v141-focus-bubble" id="v141-focus-bubble">집중 중이야!</div>
+          <img id="v141-focus-char" alt="바닐라 집중 캐릭터">
+        </div>
+
+        <div class="v141-focus-marathon">
+          <div class="v141-fm-row">
+            <span style="white-space:nowrap;">전체 마라톤(1/15까지) <strong style="color:#fff;">63.4%</strong></span>
+            <div class="v141-fm-track">
+              <div class="v141-fm-fill" style="width:63.4%;"></div>
+              <img class="v141-fm-runner" id="v141-fm-runner" alt="" style="left:63.4%;">
+            </div>
+          </div>
+          <div class="v141-fm-row">
+            <span style="white-space:nowrap;">오늘 마라톤(1/15까지) <strong style="color:#fbbf24;">0.0%</strong></span>
+            <div class="v141-fm-track"><div class="v141-fm-fill today" style="width:1%;"></div></div>
+            <span style="font-size:10px;color:#93aeb6;white-space:nowrap;">남은 152시간 59분</span>
+          </div>
+        </div>
+
+        <!-- Drawer 1: 메모 -->
+        <aside class="v142-drawer" id="v142-drawer-memo" aria-label="메모">
+          <div class="v142-dr-head">
+            <div class="v142-dr-title" id="v142-memo-title">메모 · 지금 할 일</div>
+            <span class="v142-dr-sub">쓰는 즉시 자동 저장돼</span>
+          </div>
+          <textarea class="v142-textarea v142-memo-main" id="v142-memo-ta" placeholder="강의 들으면서 바로 적어줘"></textarea>
+          <div class="v142-sec-label" id="v142-prev-memo-count">같은 과목 전에 한 메모 3개</div>
+          <div id="v142-prev-memos"></div>
+        </aside>
+
+        <!-- Drawer 2: 생각 덤프 + 코칭 요청 통합 -->
+        <aside class="v142-drawer" id="v142-drawer-dump" aria-label="생각 덤프">
+          <div>
+            <div class="v142-dr-head">
+              <span class="v142-dr-title">먼저 물어볼게</span>
+              <span class="v142-dr-sub">누적 공부일 69일 · 쉬어도 0으로 안 깨져</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:700;color:#e2e8f0;margin-top:6px;line-height:1.4;">
+              효짱아, 지금 어때? 막히면 2분짜리 쉬운 문제 하나부터 같이 보자.
+            </div>
+            <div class="v142-chips" id="v142-mood-chips">
+              <button type="button" class="v142-chip" data-mood="응, 괜찮아">응, 괜찮아</button>
+              <button type="button" class="v142-chip" data-mood="머리 안 돌아가">머리 안 돌아가</button>
+              <button type="button" class="v142-chip" data-mood="막혔어">막혔어</button>
+              <button type="button" class="v142-chip" data-mood="쉬고 싶어">쉬고 싶어</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="v142-dr-head">
+              <span class="v142-dr-title">생각 덤프</span>
+              <span class="v142-dr-sub">딴생각은 여기 던져두고 창은 끄지 마</span>
+            </div>
+            <textarea class="v142-textarea" id="v142-dump-ta" rows="3" style="margin-top:6px;" placeholder="떠오른 생각 그대로 적어줘. 끝나고 모아볼게"></textarea>
+            <div class="v142-btn-row">
+              <button type="button" class="v142-save-btn" id="v142-dump-save">생각 덤프 저장</button>
+              <span class="v142-count" id="v142-dump-count">모아둔 생각 0개</span>
+            </div>
+            <div class="v142-mini-list" id="v142-dump-list"></div>
+          </div>
+
+          <div>
+            <div class="v142-dr-head">
+              <span class="v142-dr-title">코칭 요청</span>
+              <span class="v142-dr-sub">헷갈리는 점은 따로 기록해서 망각곡선에 반영해</span>
+            </div>
+            <textarea class="v142-textarea" id="v142-req-ta" rows="3" style="margin-top:6px;" placeholder="헷갈리는 점을 적어줘. 답이 오면 여기 바로 보여줄게"></textarea>
+            <div class="v142-btn-row">
+              <button type="button" class="v142-save-btn" id="v142-req-save">코칭 요청 저장</button>
+              <span class="v142-count" id="v142-req-count">최근 코칭 요청 0개</span>
+            </div>
+            <div class="v142-mini-list" id="v142-req-list"></div>
+          </div>
+        </aside>
+
+        <!-- Drawer 3: 배경 (타이머 멈췄을 때만 열림) -->
+        <aside class="v142-drawer" id="v142-drawer-bg" aria-label="집중모드 배경">
+          <div class="v142-dr-head">
+            <div>
+              <div class="v142-dr-title">집중모드 배경</div>
+              <div class="v142-dr-sub" style="margin-top:2px;">집중모드에서만 쓰는 배경이야. 옷장 배경은 그대로야.</div>
+            </div>
+            <button type="button" class="v142-dr-close" id="v142-bg-close">닫기</button>
+          </div>
+          <div class="v142-bg-grid" id="v142-bg-grid"></div>
+        </aside>
+      `;
+      document.body.appendChild(ov);
+
+      ov.querySelector('#v141-fc-start').onclick = toggleFocusTimer;
+      ov.querySelector('#v141-fc-done').onclick = () => {
+        document.getElementById('v14-hero-next')?.click();
+        const t = document.getElementById('v14-hero-title')?.textContent;
+        if (t) document.getElementById('v141-fc-title').textContent = t;
+        fElapsed = 0; syncFocusUI(); renderPrevMemos();
+      };
+      ov.querySelector('#v141-fc-other').onclick = () => {
+        document.getElementById('v14-hero-next')?.click();
+        const t = document.getElementById('v14-hero-title')?.textContent;
+        if (t) document.getElementById('v141-fc-title').textContent = t;
+        renderPrevMemos();
+      };
+      ov.querySelector('#v141-fb-motion').onclick = (e) => {
+        const off = ov.classList.toggle('no-motion');
+        e.target.textContent = off ? '움직임 켜기' : '움직임 끄기';
+      };
+
+      ov.querySelector('#v141-fb-memo').onclick = () => {
+        renderPrevMemos();
+        openDrawer('v142-drawer-memo', 'v141-fb-memo');
+      };
+      ov.querySelector('#v141-fb-dump').onclick = () => {
+        renderDumpAndCoaching();
+        openDrawer('v142-drawer-dump', 'v141-fb-dump');
+      };
+      ov.querySelector('#v141-fb-bg').onclick = () => {
+        if (fRunning) {
+          showToast('타이머를 멈춘 뒤에 바꿀 수 있어요');
+          return;
+        }
+        renderBgGrid();
+        openDrawer('v142-drawer-bg', 'v141-fb-bg');
+      };
+      ov.querySelector('#v142-bg-close').onclick = closeAllDrawers;
+
+      // Mood chips
+      ov.querySelectorAll('#v142-mood-chips .v142-chip').forEach(ch => {
+        ch.onclick = () => {
+          ov.querySelectorAll('#v142-mood-chips .v142-chip').forEach(c => c.classList.remove('active'));
+          ch.classList.add('active');
+          localStorage.setItem('v142_last_mood', ch.dataset.mood);
+          showToast(`상태 기록: ${ch.dataset.mood}`);
+        };
+      });
+
+      // Save thought dump
+      ov.querySelector('#v142-dump-save').onclick = () => {
+        const ta = ov.querySelector('#v142-dump-ta');
+        const val = (ta.value || '').trim();
+        if (!val) return;
+        const arr = safeReadJSON('v142_thought_dumps', []);
+        arr.push({ text: val, ts: new Date().toISOString() });
+        localStorage.setItem('v142_thought_dumps', JSON.stringify(arr));
+        ta.value = '';
+        renderDumpAndCoaching();
+        showToast('생각 덤프에 저장했어요');
+      };
+
+      // Save coaching request (requests_inbox for Apps Script compatibility)
+      ov.querySelector('#v142-req-save').onclick = () => {
+        const ta = ov.querySelector('#v142-req-ta');
+        const val = (ta.value || '').trim();
+        if (!val) return;
+        const arr = safeReadJSON('requests_inbox', []);
+        arr.push({
+          text: val,
+          task: getCurrentTitle(),
+          source: 'focus_mode',
+          ts: new Date().toISOString(),
+          status: 'pending'
+        });
+        localStorage.setItem('requests_inbox', JSON.stringify(arr));
+        ta.value = '';
+        renderDumpAndCoaching();
+        showToast('코칭 요청을 기록했어요');
+      };
+
+      ov.querySelector('#v141-fb-exit').onclick = () => {
+        closeAllDrawers();
+        ov.classList.remove('open');
+        fRunning = false; clearInterval(fInterval); fInterval = null;
+        window.__hjTimerRunning = false;
+        if (window.__v133SetFocusLock) window.__v133SetFocusLock(false);
+      };
+    }
+
+    const heroTitle = document.getElementById('v14-hero-title')?.textContent;
+    if (heroTitle) ov.querySelector('#v141-fc-title').textContent = heroTitle;
+    ov.classList.add('open');
+    renderPrevMemos();
+    renderDumpAndCoaching();
+    renderBgGrid();
+    if (!fRunning) toggleFocusTimer();
+    else syncFocusUI();
+  }
+
+  window.__v141OpenFocus = openFocusMode;
+
+  function rebindHeroStart() {
+    const btn = document.getElementById('v14-hero-start');
+    if (!btn || btn.dataset.v141FocusBound === '1') return;
+    btn.dataset.v141FocusBound = '1';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openFocusMode();
+    }, true);
+  }
+  setTimeout(rebindHeroStart, 500);
+  setTimeout(rebindHeroStart, 1200);
+})();
+</script>
+<!-- _V141_FOCUS_END -->
 </body>
 </html>
